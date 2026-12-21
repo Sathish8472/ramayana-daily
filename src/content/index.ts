@@ -1,0 +1,45 @@
+import balaKanda from './bala-kanda.json';
+
+export type Episode = {
+  day: number;
+  kanda: string;
+  week: number;
+  weekTitle: string;
+  title: string;
+  /** One line used to brief the AI picture tool. Also used as the picture's alt text. */
+  pictureIdea: string;
+  story: string[];
+  verse: { ref: string; sanskrit: string; transliteration: string; meaning: string };
+  thought: string;
+  reflect: string;
+};
+
+export const episodes: Episode[] = balaKanda as Episode[];
+
+/** Days 1 to 21 are free. Every later day needs a subscription. */
+export const FREE_DAYS = 21;
+
+/** The full journey, once every Kanda is written. */
+export const TOTAL_PLANNED_DAYS = 365;
+
+export function getEpisode(day: number): Episode | undefined {
+  return episodes.find((e) => e.day === day);
+}
+
+export function readMinutes(e: Episode): number {
+  const words = e.story.join(' ').split(/\s+/).length;
+  return Math.max(1, Math.round(words / 150));
+}
+
+export const kandas = [
+  { name: 'Bala Kanda', sub: 'Childhood: from Valmiki’s question to Rama’s wedding.' },
+  { name: 'Ayodhya Kanda', sub: 'The exile from Ayodhya.' },
+  { name: 'Aranya Kanda', sub: 'The forest years and Sita taken.' },
+  { name: 'Kishkindha Kanda', sub: 'Friendship with Hanuman and Sugriva.' },
+  { name: 'Sundara Kanda', sub: 'Hanuman’s leap to Lanka.' },
+  { name: 'Yuddha Kanda', sub: 'The great battle.' },
+  { name: 'Uttara Kanda', sub: 'The return and after.' },
+];
+
+/** Set EXPO_PUBLIC_UNLOCK_ALL=true to open every day at once, for reviewing the stories. */
+export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === 'true';

@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Ramayana Daily",
+    "slug": "ramayana-daily",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ramayanadaily",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.ramayanadaily.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FBF6EC",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/images/favicon.png",
+      "name": "Ramayana Daily",
+      "shortName": "Ramayana Daily",
+      "themeColor": "#FBF6EC",
+      "backgroundColor": "#FBF6EC",
+      "description": "One small part of Valmiki’s Ramayana, every day."
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FBF6EC",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#9A3F12"
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
