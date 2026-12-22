@@ -2,6 +2,7 @@
   "expo": {
     "name": "Ramayana Daily",
     "slug": "ramayana-daily",
+    "owner": "shanox-apps",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -49,6 +50,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "38077d99-4ba7-4c69-bffc-d4e02a178995"
+      }
     }
   }
 }
