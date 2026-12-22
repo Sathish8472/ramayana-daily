@@ -46,10 +46,11 @@ The “picture idea” for each day is in `src/content/bala-kanda.json`.
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor**, click **New query**, paste all of `supabase/schema.sql` and press **Run**. It sets up row level security and the API access the app needs, so it works whatever was ticked when the project was made. It is safe to run again.
-3. Open **Authentication > Emails**, choose the **Magic Link** template, and put `{{ .Token }}` in the message so the email shows the 6-digit code. Save.
-4. Open **Project Settings > API Keys**. Copy the **Project URL** and the **Publishable key** (starts with `sb_publishable_`) into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`. Never use the secret key in the app.
+3. Add an email sender first: **Authentication > Emails > SMTP Settings** (for example a free account at Resend or Brevo). Supabase's built-in sender only reaches the project's own team, and it won't let you edit the email templates.
+4. Then, in **Authentication > Emails**, put `{{ .Token }}` in both the **Confirm sign up** and the **Magic Link** templates, so the email shows the 6-digit code. A first-time reader gets "Confirm sign up"; a returning reader gets "Magic Link". Save each one.
+5. Open **Project Settings > API Keys**. Copy the **Project URL** and the **Publishable key** (starts with `sb_publishable_`) into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`. Never use the secret key in the app.
 
-Supabase's built-in email sender only sends a few emails an hour. That is fine for testing; before launch, add your own email sender under **Authentication > Emails > SMTP Settings**.
+Until step 3 and 4 are done, sign-in won't work, but the rest of the app does: progress is saved on the device.
 
 ## Switch on the subscription (Google Play + RevenueCat)
 
