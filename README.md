@@ -15,7 +15,7 @@ One small part of Valmiki’s Ramayana, every day. One codebase makes both the A
 | Journey | Streak (with one free rest day a week), the 21 days, and the seven Kandas. |
 | Reminder | Daily reminder time and days (phone only). |
 | Subscription | Yearly or monthly through Google Play. Opens after Day 21. |
-| Sign in | A 6-digit code by email, no password. Saves progress across devices. |
+| Sign in | A code by email (8 digits on this project), no password. Saves progress across devices. |
 | Privacy | A starting privacy policy, needed for Google Play. |
 
 One new day opens each calendar day. Past days can always be read again.
@@ -47,8 +47,10 @@ The “picture idea” for each day is in `src/content/bala-kanda.json`.
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor**, click **New query**, paste all of `supabase/schema.sql` and press **Run**. It sets up row level security and the API access the app needs, so it works whatever was ticked when the project was made. It is safe to run again.
 3. Add an email sender first: **Authentication > Emails > SMTP Settings** (for example a free account at Resend or Brevo). Supabase's built-in sender only reaches the project's own team, and it won't let you edit the email templates.
-4. Then, in **Authentication > Emails**, put `{{ .Token }}` in both the **Confirm sign up** and the **Magic Link** templates, so the email shows the 6-digit code. A first-time reader gets "Confirm sign up"; a returning reader gets "Magic Link". Save each one.
+4. Then, in **Authentication > Emails**, put `{{ .Token }}` in both the **Confirm sign up** and the **Magic Link** templates, so the email shows the code (for example: `Your Ramayana Daily code is {{ .Token }}`). A first-time reader gets "Confirm sign up"; a returning reader gets "Magic Link". Save each one.
 5. Open **Project Settings > API Keys**. Copy the **Project URL** and the **Publishable key** (starts with `sb_publishable_`) into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`. Never use the secret key in the app.
+
+The code is 8 digits, set by "Email OTP Length" in the Email provider settings under **Authentication**. The app accepts 6 to 10 digits, so changing this later needs no app update.
 
 Until step 3 and 4 are done, sign-in won't work, but the rest of the app does: progress is saved on the device.
 

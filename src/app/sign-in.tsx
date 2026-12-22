@@ -9,7 +9,11 @@ import { sendSignInCode, verifySignInCode } from '@/lib/supabase';
 import { useApp } from '@/state/AppState';
 import { colors, fonts } from '@/theme';
 
-/** Sign in with a 6-digit code sent by email. No password to remember. */
+/** Sign in with a code sent by email. No password to remember. */
+
+// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 8.
+const MIN_CODE = 6;
+const MAX_CODE = 10;
 export default function SignIn() {
   const { settings, finishOnboarding } = useApp();
   const [email, setEmail] = useState('');
@@ -49,8 +53,8 @@ export default function SignIn() {
         </Text>
         <Text style={styles.lead}>
           {stage === 'email'
-            ? 'Enter your email and we’ll send you a 6-digit code. Your streak and progress will then be saved on every device.'
-            : `We sent a 6-digit code to ${email.trim()}. Enter it below.`}
+            ? 'Enter your email and we’ll send you a sign-in code. Your streak and progress will then be saved on every device.'
+            : `We sent a code to ${email.trim()}. Enter it below.`}
         </Text>
 
         {stage === 'email' ? (
@@ -75,17 +79,17 @@ export default function SignIn() {
         ) : (
           <View style={{ gap: 6 }}>
             <Text nativeID="code-label" style={styles.label}>
-              6-digit code
+              Code from the email
             </Text>
             <TextInput
               aria-labelledby="code-label"
               value={code}
-              onChangeText={setCode}
+              onChangeText={(t) => setCode(t.replace(/\D/g, ''))}
               keyboardType="number-pad"
               inputMode="numeric"
               autoComplete="one-time-code"
-              maxLength={6}
-              style={[styles.input, { letterSpacing: 6, fontSize: 22 }]}
+              maxLength={MAX_CODE}
+              style={[styles.input, { letterSpacing: 4, fontSize: 22 }]}
               onSubmitEditing={verify}
             />
           </View>
@@ -97,7 +101,7 @@ export default function SignIn() {
           <Button label="Send me a code" onPress={send} busy={busy} disabled={!email.includes('@')} />
         ) : (
           <>
-            <Button label="Sign in" onPress={verify} busy={busy} disabled={code.trim().length < 6} />
+            <Button label="Sign in" onPress={verify} busy={busy} disabled={code.length < MIN_CODE} />
             <Button label="Use a different email" kind="quiet" onPress={() => setStage('email')} />
           </>
         )}
