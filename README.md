@@ -56,7 +56,7 @@ Until step 3 and 4 are done, sign-in won't work, but the rest of the app does: p
 
 ## Switch on the subscription (Google Play + RevenueCat)
 
-1. In Google Play Console, create the app with package name `com.ramayanadaily.app`, and add two subscriptions (yearly and monthly).
+1. In Google Play Console, create the app with package name `com.shanox.epics`, and add two subscriptions (yearly and monthly).
 2. In [RevenueCat](https://www.revenuecat.com), add the Android app, connect Google Play, and add the two products.
 3. Create an entitlement called `full_access` and attach both products. Make one offering with an **Annual** and a **Monthly** package.
 4. Copy the Android public API key (starts with `goog_`) into `.env` as `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
