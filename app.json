@@ -9,7 +9,7 @@
     "scheme": "ramayanadaily",
     "userInterfaceStyle": "light",
     "android": {
-      "package": "com.ramayanadaily.app",
+      "package": "com.shanox.epics",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#FBF6EC",
