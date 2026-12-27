@@ -23,16 +23,16 @@ const sections: [string, string[]][] = [
     ],
   ],
   [
-    'Subscriptions',
+    'Payments',
     [
-      'Days 1 to 21 are free. Later days will need a subscription, paid through Google Play. Google handles the payment, and we never see your card details. We will use RevenueCat to check whether your subscription is active. RevenueCat receives your account ID and the purchase details from Google Play, but not your card.',
+      'There are no payments in the app at the moment. If we add a subscription later, it will be paid through Google Play, and we will update this policy before it starts.',
     ],
   ],
-  ['What we don’t do', ['No adverts. No analytics or tracking tools. We never sell or share your information for marketing.']],
+  ['What we don’t do', ['No adverts. No payments or purchases. No analytics or tracking tools. We never sell or share your information for marketing.']],
   [
     'Services that handle data for us',
     [
-      'Supabase stores accounts and reading progress, on servers in Europe. Google sends the sign-in code email and handles Google Play payments. RevenueCat will check subscription status once subscriptions start. They use your information only to provide these services to us.',
+      'Supabase stores accounts and reading progress, on servers in Europe. Google sends the sign-in code email. They use your information only to provide these services to us.',
     ],
   ],
   [
@@ -44,7 +44,7 @@ const sections: [string, string[]][] = [
   [
     'Deleting your account and data',
     [
-      'Email us from the address you sign in with, with the subject “Delete my Ramayana Daily account”, and we will delete it within 30 days. Deleting your account does not cancel a Google Play subscription; cancel that in the Play Store under Payments & subscriptions.',
+      'In the app, open Journey and tap Delete my account at the bottom; your account is deleted straight away. Or email us from the address you sign in with, with the subject “Delete my Ramayana Daily account”, and we will delete it within 30 days. The days you have read stay saved on your phone until you remove the app.',
     ],
   ],
   [
