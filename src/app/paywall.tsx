@@ -13,7 +13,7 @@ import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 const perks = [
   'All seven Kandas, one day at a time',
-  'Every story, verse and reflection',
+  'Every story and verse, with its meaning',
   'Your streak and journey saved on every device',
   'Supports a careful, faithful retelling',
 ];
