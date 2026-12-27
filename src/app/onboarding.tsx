@@ -19,7 +19,7 @@ const times = [
 ];
 
 const perks = [
-  { Icon: BookIcon, title: 'A short story', sub: 'A five minute read, told simply and faithfully.' },
+  { Icon: BookIcon, title: 'A daily story', sub: 'A seven minute read, told simply and faithfully.' },
   { Icon: VerseIcon, title: 'A verse and its meaning', sub: 'The Sanskrit, how to say it, and what it means.' },
   { Icon: LampIcon, title: 'Three points to keep', sub: 'The heart of the day, in a few lines.' },
   { Icon: MoonIcon, title: 'Reading made comfortable', sub: 'Choose the font and text size, or switch to night mode.' },
