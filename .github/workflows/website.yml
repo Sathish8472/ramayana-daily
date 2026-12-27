@@ -1,0 +1,40 @@
+name: Website
+
+# Puts the pages in site/ (home, privacy policy, delete account) on GitHub Pages whenever main changes.
+# Address: https://sathish8472.github.io/ramayana-daily/
+# One-time setup: repo Settings > Pages > Source: "GitHub Actions".
+# The full reading website comes in V2.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/website.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop if a placeholder is still in the pages
+        run: |
+          if grep -rn '\[SUPPORT EMAIL\]' site; then
+            echo "::error::Replace [SUPPORT EMAIL] with the real support address before publishing."
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
