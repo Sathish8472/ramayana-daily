@@ -86,7 +86,7 @@ export default function Onboarding() {
                 One small part of the Ramayana, every day
               </Text>
               <Text style={styles.lead}>
-                Follow Valmiki’s Ramayana from the first verse to Rama’s return. About five quiet minutes a day. The first 21
+                Follow Valmiki’s Ramayana from the first verse to Rama’s return. About seven quiet minutes a day. The first 21
                 days are free.
               </Text>
             </View>
