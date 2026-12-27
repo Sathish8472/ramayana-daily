@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BookIcon, LampIcon, QuestionIcon, SunriseHero, VerseIcon } from '@/components/Icons';
+import { BookIcon, LampIcon, MoonIcon, SunriseHero, VerseIcon } from '@/components/Icons';
 import { Button } from '@/components/ui';
 import { defaultReminder, formatTime } from '@/lib/reminder-types';
 import { remindersSupported } from '@/lib/reminders';
@@ -21,8 +21,8 @@ const times = [
 const perks = [
   { Icon: BookIcon, title: 'A short story', sub: 'A five minute read, told simply and faithfully.' },
   { Icon: VerseIcon, title: 'A verse and its meaning', sub: 'The Sanskrit, how to say it, and what it means.' },
-  { Icon: LampIcon, title: 'A thought for the day', sub: 'One line to carry with you.' },
-  { Icon: QuestionIcon, title: 'A question to reflect on', sub: 'A quiet moment to think about your own life.' },
+  { Icon: LampIcon, title: 'Three points to keep', sub: 'The heart of the day, in a few lines.' },
+  { Icon: MoonIcon, title: 'Reading made comfortable', sub: 'Choose the font and text size, or switch to night mode.' },
 ];
 
 export default function Onboarding() {

@@ -47,7 +47,7 @@
       [
         "expo-notifications",
         {
-          "color": "#9A3F12"
+          "color": "#1E4A7A"
         }
       ],
       "expo-font",
