@@ -6,7 +6,7 @@ import { identifyPurchaser, hasPremium, initPurchases, purchasesAvailable } from
 import { defaultReminder, type ReminderSettings } from '@/lib/reminder-types';
 import { scheduleReminders } from '@/lib/reminders';
 import { loadJSON, saveJSON } from '@/lib/storage';
-import type { ThemeName } from '@/theme';
+import type { StoryFontId, ThemeName } from '@/theme';
 import { fetchPremiumFlag, fetchReadLog, pushReadLog, supabase } from '@/lib/supabase';
 
 type Settings = {
@@ -15,9 +15,10 @@ type Settings = {
   bestStreak: number;
   reminder: ReminderSettings;
   theme?: ThemeName; // missing in settings saved before night mode, which means 'light'
+  storyFont?: StoryFontId; // missing means 'A' (Noto Serif)
 };
 
-const defaultSettings: Settings = { onboarded: false, textSize: 0, bestStreak: 0, reminder: defaultReminder, theme: 'light' };
+const defaultSettings: Settings = { onboarded: false, textSize: 0, bestStreak: 0, reminder: defaultReminder, theme: 'light', storyFont: 'A' };
 
 const PROGRESS_KEY = 'rd.progress.v1';
 const SETTINGS_KEY = 'rd.settings.v1';
@@ -35,6 +36,7 @@ type AppState = {
   markRead: (day: number) => void;
   setTextSize: (i: number) => void;
   setTheme: (t: ThemeName) => void;
+  setStoryFont: (f: StoryFontId) => void;
   saveReminder: (r: ReminderSettings) => Promise<boolean>;
   finishOnboarding: (r: ReminderSettings) => Promise<void>;
   setPremium: (v: boolean) => void;
@@ -175,6 +177,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     markRead,
     setTextSize: (i) => updateSettings({ textSize: i }),
     setTheme: (t) => updateSettings({ theme: t }),
+    setStoryFont: (f) => updateSettings({ storyFont: f }),
     saveReminder,
     finishOnboarding,
     setPremium,

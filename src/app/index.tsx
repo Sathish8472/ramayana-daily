@@ -23,7 +23,7 @@ export default function Today() {
       <Shell>
         <Head title="Ramayana Daily" />
         <View style={{ gap: 16, paddingTop: 40, maxWidth: 680 }}>
-          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 38, color: colors.heading }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 32, color: colors.heading }}>
             Bala Kanda is complete
           </Text>
           <Text style={{ fontFamily: fonts.story, fontSize: 18, lineHeight: 30, color: colors.story }}>

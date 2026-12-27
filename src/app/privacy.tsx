@@ -62,7 +62,7 @@ export default function Privacy() {
       <Head title="Privacy policy · Ramayana Daily" description="How Ramayana Daily uses and protects your information." />
       <View style={{ maxWidth: 680, gap: 18 }}>
         <View style={{ gap: 4 }}>
-          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 36, color: colors.heading }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 30, color: colors.heading }}>
             Privacy policy
           </Text>
           <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.muted }}>

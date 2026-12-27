@@ -82,7 +82,7 @@ export default function Onboarding() {
             <View style={{ gap: 22, alignItems: 'center' }}>
               <SunriseHero />
               <Text style={styles.brand}>Ramayana Daily</Text>
-              <Text accessibilityRole="header" style={[styles.h1, { textAlign: 'center', fontSize: 40, lineHeight: 44 }]}>
+              <Text accessibilityRole="header" style={[styles.h1, { textAlign: 'center', fontSize: 34, lineHeight: 42 }]}>
                 One small part of the Ramayana, every day
               </Text>
               <Text style={styles.lead}>
@@ -186,7 +186,7 @@ const makeStyles = (colors: Palette) =>
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 44 },
   body: { flex: 1, justifyContent: 'center', paddingVertical: 32 },
   brand: { fontFamily: fonts.uiBold, fontSize: 13, letterSpacing: 1.8, textTransform: 'uppercase', color: colors.label },
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 41, color: colors.heading },
+  h1: { fontFamily: fonts.heading, fontSize: 30, lineHeight: 38, color: colors.heading },
   lead: { fontFamily: fonts.story, fontSize: 17, lineHeight: 27, color: colors.body, textAlign: 'center' },
   perkIcon: {
     width: 40,

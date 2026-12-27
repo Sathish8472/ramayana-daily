@@ -178,7 +178,7 @@ const makeStyles = (colors: Palette) =>
   inner: { width: '100%', maxWidth: 520, alignSelf: 'center' },
   close: { position: 'absolute', right: -12, top: -8, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
   eyebrow: { fontFamily: fonts.uiBold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.thoughtLabel },
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 40, color: colors.onThought, marginTop: 10, paddingRight: 32 },
+  h1: { fontFamily: fonts.heading, fontSize: 30, lineHeight: 38, color: colors.onThought, marginTop: 10, paddingRight: 32 },
   heroText: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.onThoughtMuted, marginTop: 10 },
   info: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body },
   plan: { minHeight: 76, paddingHorizontal: 16, paddingVertical: 14, borderRadius: 16, flexDirection: 'row', alignItems: 'center', gap: 14 },

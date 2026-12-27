@@ -1,10 +1,18 @@
-import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
-import { CormorantGaramond_700Bold } from '@expo-google-fonts/cormorant-garamond/700Bold';
+import { AtkinsonHyperlegibleNext_400Regular } from '@expo-google-fonts/atkinson-hyperlegible-next/400Regular';
+import { AtkinsonHyperlegibleNext_400Regular_Italic } from '@expo-google-fonts/atkinson-hyperlegible-next/400Regular_Italic';
+import { AtkinsonHyperlegibleNext_700Bold } from '@expo-google-fonts/atkinson-hyperlegible-next/700Bold';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
-import { Literata_400Regular } from '@expo-google-fonts/literata/400Regular';
-import { Literata_400Regular_Italic } from '@expo-google-fonts/literata/400Regular_Italic';
+import { Lora_400Regular } from '@expo-google-fonts/lora/400Regular';
+import { Lora_400Regular_Italic } from '@expo-google-fonts/lora/400Regular_Italic';
+import { Lora_700Bold } from '@expo-google-fonts/lora/700Bold';
+import { Merriweather_400Regular } from '@expo-google-fonts/merriweather/400Regular';
+import { Merriweather_400Regular_Italic } from '@expo-google-fonts/merriweather/400Regular_Italic';
+import { Merriweather_700Bold } from '@expo-google-fonts/merriweather/700Bold';
+import { NotoSerif_400Regular } from '@expo-google-fonts/noto-serif/400Regular';
+import { NotoSerif_400Regular_Italic } from '@expo-google-fonts/noto-serif/400Regular_Italic';
+import { NotoSerif_700Bold } from '@expo-google-fonts/noto-serif/700Bold';
 import { NotoSerifDevanagari_500Medium } from '@expo-google-fonts/noto-serif-devanagari/500Medium';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -20,13 +28,21 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    CormorantGaramond_600SemiBold,
-    CormorantGaramond_700Bold,
+    NotoSerif_400Regular,
+    NotoSerif_400Regular_Italic,
+    NotoSerif_700Bold,
+    Merriweather_400Regular,
+    Merriweather_400Regular_Italic,
+    Merriweather_700Bold,
+    Lora_400Regular,
+    Lora_400Regular_Italic,
+    Lora_700Bold,
+    AtkinsonHyperlegibleNext_400Regular,
+    AtkinsonHyperlegibleNext_400Regular_Italic,
+    AtkinsonHyperlegibleNext_700Bold,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
-    Literata_400Regular,
-    Literata_400Regular_Italic,
     NotoSerifDevanagari_500Medium,
   });
 

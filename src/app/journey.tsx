@@ -217,8 +217,8 @@ function Legend({ swatch, label }: { swatch: object; label: string }) {
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.heading },
-  h2: { fontFamily: fonts.heading, fontSize: 26, color: colors.heading },
+  h1: { fontFamily: fonts.heading, fontSize: 30, lineHeight: 38, color: colors.heading },
+  h2: { fontFamily: fonts.heading, fontSize: 24, color: colors.heading },
   streakCard: { marginTop: 16, borderRadius: 20, backgroundColor: colors.thought, padding: 20 },
   flameCircle: {
     width: 52,
