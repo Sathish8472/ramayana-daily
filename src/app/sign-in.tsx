@@ -11,7 +11,7 @@ import { colors, fonts } from '@/theme';
 
 /** Sign in with a code sent by email. No password to remember. */
 
-// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 8 now (it may move to 6).
+// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 6, valid for 30 minutes.
 // The app accepts any length in that range, so changing the setting needs no app update.
 const MIN_CODE = 6;
 const MAX_CODE = 10;
@@ -55,7 +55,7 @@ export default function SignIn() {
         <Text style={styles.lead}>
           {stage === 'email'
             ? 'Enter your email and we’ll send you a sign-in code. Your streak and progress will then be saved on every device.'
-            : `We sent a code to ${email.trim()}. Enter it below.`}
+            : `We sent a 6-digit code to ${email.trim()}. It works for 30 minutes.`}
         </Text>
 
         {stage === 'email' ? (
@@ -80,7 +80,7 @@ export default function SignIn() {
         ) : (
           <View style={{ gap: 6 }}>
             <Text nativeID="code-label" style={styles.label}>
-              Code from the email
+              6-digit code from the email
             </Text>
             <TextInput
               aria-labelledby="code-label"
