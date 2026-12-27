@@ -5,7 +5,7 @@ import { Shell } from '@/components/Shell';
 import { colors, fonts } from '@/theme';
 
 // Keep this in step with site/privacy.html, the public page linked from Google Play.
-const EMAIL = '[SUPPORT EMAIL]';
+const EMAIL = 'shanox.business@gmail.com';
 
 const sections: [string, string[]][] = [
   ['Who we are', [`Ramayana Daily is made by Shanox, the developer named on Google Play. You can reach us at ${EMAIL}.`]],
