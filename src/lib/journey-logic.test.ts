@@ -47,9 +47,9 @@ test('no reads means no streak', () => {
 
 test('one new day opens each calendar day', () => {
   const log = { 1: MON };
-  assert.equal(isUnlocked(2, log, MON), false);
+  assert.equal(isUnlocked(2, log, MON), true); // no need to wait for tomorrow
   assert.equal(isUnlocked(2, log, addDays(MON, 1)), true);
-  assert.equal(isUnlocked(3, log, addDays(MON, 5)), false);
+  assert.equal(isUnlocked(3, log, addDays(MON, 5)), false); // day 2 not read yet
   assert.equal(isUnlocked(9, log, MON, true), true);
 });
 
@@ -57,6 +57,7 @@ test('today plan', () => {
   assert.deepEqual(planToday({}, MON, 21), { kind: 'read', day: 1 });
   assert.deepEqual(planToday({ 1: MON }, MON, 21), { kind: 'doneToday', day: 1, next: 2 });
   assert.deepEqual(planToday({ 1: MON }, addDays(MON, 1), 21), { kind: 'read', day: 2 });
+  assert.deepEqual(planToday({ 1: MON, 2: MON }, MON, 21), { kind: 'doneToday', day: 2, next: 3 });
   assert.deepEqual(planToday({ 1: MON, 2: MON }, MON, 2), { kind: 'finished', lastDay: 2 });
 });
 

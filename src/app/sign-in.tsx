@@ -11,7 +11,8 @@ import { colors, fonts } from '@/theme';
 
 /** Sign in with a code sent by email. No password to remember. */
 
-// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 8.
+// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 8 now (it may move to 6).
+// The app accepts any length in that range, so changing the setting needs no app update.
 const MIN_CODE = 6;
 const MAX_CODE = 10;
 export default function SignIn() {

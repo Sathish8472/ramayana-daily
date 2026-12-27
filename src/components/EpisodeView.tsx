@@ -3,6 +3,7 @@ import { Link, router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FREE_DAYS, getEpisode, readMinutes, TOTAL_PLANNED_DAYS, type Episode } from '@/content';
+import { isUnlocked } from '@/lib/journey-logic';
 import { pictures } from '@/content/pictures';
 import { useApp } from '@/state/AppState';
 import { colors, fonts, textSizes } from '@/theme';
@@ -114,9 +115,12 @@ export function EpisodeView({ episode }: { episode: Episode }) {
       ) : (
         <Button label="I’ve read today’s part" onPress={onRead} icon={<CheckIcon />} />
       )}
+      {readOn && next && !log[next.day] && isUnlocked(next.day, log, today) ? (
+        <Button label={`Read Day ${next.day} now`} href={`/day/${next.day}`} kind="outline" />
+      ) : null}
       <Text style={styles.tomorrow}>
         {next
-          ? `${readOn === today ? 'Tomorrow' : 'Next'}: Day ${next.day}, ${next.title}`
+          ? `Next: Day ${next.day}, ${next.title}${readOn === today && !log[next.day] ? '. Read it now, or come back tomorrow.' : ''}`
           : episode.day >= FREE_DAYS
             ? 'This is the end of Bala Kanda.'
             : ''}

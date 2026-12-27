@@ -29,7 +29,7 @@ export default function DayScreen() {
             Day {day} is not open yet
           </Text>
           <Text style={{ fontFamily: fonts.story, fontSize: 18, lineHeight: 30, color: colors.storyText }}>
-            One new part opens each day, so each story has time to settle. Day {day} will open in its turn.
+            The days open in order. Day {day} opens as soon as you have read Day {day - 1}.
           </Text>
           <Button label="Go to today’s part" href="/" />
         </View>
