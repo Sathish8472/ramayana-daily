@@ -21,3 +21,13 @@ These notes come from the stories doc. They are not shown in the app. A knowledg
 - Day 19 (Two families meet): Numbering can differ by one in some editions. The story no longer gives a number for the cows Dasharatha gave away.
 - Day 20 (The wedding): Please confirm the verse number. It appears as 1.73.26 or 1.73.27 in different editions, and the “like your own shadow” line follows it.
 - Day 21 (Parashurama and the road home): Numbering can differ by one in some editions. Please confirm the detail about Parashurama being related to Vishwamitra, which is how Valmiki’s text has Rama put it.
+
+## New look (2026-12-27)
+
+Each day now also has `subtitle`, `hook`, `body` (paragraphs plus small headings, one pull quote, one "Did you know?" note), `keyPoints` (three) and `tomorrow` (a card for the next day; none on Day 21). `story` is still the plain text, used as a fallback. `thought` and `reflect` are kept but not shown.
+
+Changes to the text: Day 1, Day 4 and Day 17 opened with an unclear "He". They now name Valmiki, Dasharatha and Vishwamitra.
+
+Pull quotes are our own short translations of lines in Valmiki. Most give the chapter (sarga) only. Check each against a translation before launch: Day 2 sarga 2, Day 3 sarga 6, Day 4 sarga 8, Day 5 sarga 15, Days 6, 7 and 8 sarga 18, Day 9 sarga 21, Day 10 sarga 22, Day 11 sarga 25, Day 12 sarga 27, Day 13 sarga 30, Day 14 sarga 42, Day 15 sarga 49, Day 16 sarga 53, Day 17 sarga 65, Day 18 sarga 66, Day 19 sarga 69, Day 20 sarga 77, Day 21 sarga 76. Chapter numbers can differ by one or two between editions.
+
+Old titles, in case we want them back: 1 The question; 2 The first verse; 3 The city of Ayodhya; 4 A king’s wish; 5 The gods ask for help; 6 Four princes are born; 7 Rama and Lakshmana; 8 The sage at the gate; 9 A father lets go; 10 Lessons on the riverbank; 11 The forest of Tataka; 12 The gift of divine weapons; 13 Guarding the sacred fire; 14 The river from heaven; 15 Ahalya is set free; 16 The king and the sage; 17 The long road to becoming a sage; 18 Shiva’s bow; 19 Two families meet; 20 The wedding; 21 Parashurama and the road home.
