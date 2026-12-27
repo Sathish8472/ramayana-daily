@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Head } from '@/components/Head';
@@ -97,6 +97,10 @@ export default function Paywall() {
       <View style={[styles.inner, { paddingHorizontal: 20, paddingTop: 22, gap: 10 }]}>
         {premium ? (
           <Text style={styles.info}>You are subscribed. Thank you for walking with Rama.</Text>
+        ) : !purchasesAvailable && Platform.OS !== 'web' ? (
+          <Text style={styles.info}>
+            The next part of the story is being written now. Subscriptions are not open yet, so there is nothing to pay.
+          </Text>
         ) : !purchasesAvailable ? (
           <View style={{ gap: 12 }}>
             <Text style={styles.info}>
