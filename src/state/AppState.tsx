@@ -6,6 +6,7 @@ import { identifyPurchaser, hasPremium, initPurchases, purchasesAvailable } from
 import { defaultReminder, type ReminderSettings } from '@/lib/reminder-types';
 import { scheduleReminders } from '@/lib/reminders';
 import { loadJSON, saveJSON } from '@/lib/storage';
+import type { ThemeName } from '@/theme';
 import { fetchPremiumFlag, fetchReadLog, pushReadLog, supabase } from '@/lib/supabase';
 
 type Settings = {
@@ -13,9 +14,10 @@ type Settings = {
   textSize: number;
   bestStreak: number;
   reminder: ReminderSettings;
+  theme?: ThemeName; // missing in settings saved before night mode, which means 'light'
 };
 
-const defaultSettings: Settings = { onboarded: false, textSize: 0, bestStreak: 0, reminder: defaultReminder };
+const defaultSettings: Settings = { onboarded: false, textSize: 0, bestStreak: 0, reminder: defaultReminder, theme: 'light' };
 
 const PROGRESS_KEY = 'rd.progress.v1';
 const SETTINGS_KEY = 'rd.settings.v1';
@@ -32,6 +34,7 @@ type AppState = {
   premium: boolean;
   markRead: (day: number) => void;
   setTextSize: (i: number) => void;
+  setTheme: (t: ThemeName) => void;
   saveReminder: (r: ReminderSettings) => Promise<boolean>;
   finishOnboarding: (r: ReminderSettings) => Promise<void>;
   setPremium: (v: boolean) => void;
@@ -80,7 +83,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         loadJSON<Settings>(SETTINGS_KEY, defaultSettings),
       ]);
       setLogBoth(p.log);
-      setSettings(s);
+      setSettings({ ...defaultSettings, ...s });
       setLoaded(true);
       await initPurchases();
       if (purchasesAvailable) setPremium(await hasPremium());
@@ -171,6 +174,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     premium,
     markRead,
     setTextSize: (i) => updateSettings({ textSize: i }),
+    setTheme: (t) => updateSettings({ theme: t }),
     saveReminder,
     finishOnboarding,
     setPremium,

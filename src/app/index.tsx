@@ -8,10 +8,11 @@ import { Button } from '@/components/ui';
 import { episodes, FREE_DAYS, getEpisode, UNLOCK_ALL } from '@/content';
 import { planToday } from '@/lib/journey-logic';
 import { useApp } from '@/state/AppState';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors } from '@/theme';
 
 /** Today: the next day to read, or today's day again if it is already read. */
 export default function Today() {
+  const colors = useColors();
   const { log, today, settings, premium } = useApp();
   if (!settings.onboarded) return <Redirect href="/onboarding" />;
 
@@ -22,10 +23,10 @@ export default function Today() {
       <Shell>
         <Head title="Ramayana Daily" />
         <View style={{ gap: 16, paddingTop: 40, maxWidth: 680 }}>
-          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 38, color: colors.ink }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 38, color: colors.heading }}>
             Bala Kanda is complete
           </Text>
-          <Text style={{ fontFamily: fonts.story, fontSize: 18, lineHeight: 30, color: colors.storyText }}>
+          <Text style={{ fontFamily: fonts.story, fontSize: 18, lineHeight: 30, color: colors.story }}>
             You have read all {plan.lastDay} days. Ayodhya Kanda is being written now, and will appear here day by day.
           </Text>
           {!premium && plan.lastDay >= FREE_DAYS ? <Button label="See what comes next" href="/paywall" /> : null}

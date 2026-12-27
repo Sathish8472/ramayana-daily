@@ -7,14 +7,17 @@ import { Shell } from '@/components/Shell';
 import { Button } from '@/components/ui';
 import { sendSignInCode, verifySignInCode } from '@/lib/supabase';
 import { useApp } from '@/state/AppState';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 /** Sign in with a code sent by email. No password to remember. */
 
-// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 8.
+// Supabase sends 6 to 10 digits, set under Authentication > Email > Email OTP Length. This project uses 6, valid for 30 minutes.
+// The app accepts any length in that range, so changing the setting needs no app update.
 const MIN_CODE = 6;
 const MAX_CODE = 10;
 export default function SignIn() {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const { settings, finishOnboarding } = useApp();
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -54,7 +57,7 @@ export default function SignIn() {
         <Text style={styles.lead}>
           {stage === 'email'
             ? 'Enter your email and we’ll send you a sign-in code. Your streak and progress will then be saved on every device.'
-            : `We sent a code to ${email.trim()}. Enter it below.`}
+            : `We sent a 6-digit code to ${email.trim()}. It works for 30 minutes.`}
         </Text>
 
         {stage === 'email' ? (
@@ -79,7 +82,7 @@ export default function SignIn() {
         ) : (
           <View style={{ gap: 6 }}>
             <Text nativeID="code-label" style={styles.label}>
-              Code from the email
+              6-digit code from the email
             </Text>
             <TextInput
               aria-labelledby="code-label"
@@ -111,20 +114,21 @@ export default function SignIn() {
   );
 }
 
-const styles = StyleSheet.create({
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.ink },
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.heading },
   lead: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body },
-  label: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.ink },
+  label: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.heading },
   input: {
     minHeight: 52,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    backgroundColor: colors.white,
+    backgroundColor: colors.card,
     paddingHorizontal: 16,
     fontFamily: fonts.ui,
     fontSize: 17,
-    color: colors.ink,
+    color: colors.heading,
   },
-  error: { fontFamily: fonts.ui, fontSize: 14, lineHeight: 21, color: colors.saffronDark },
+  error: { fontFamily: fonts.ui, fontSize: 14, lineHeight: 21, color: colors.strong },
 });

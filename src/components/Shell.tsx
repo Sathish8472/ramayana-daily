@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, fonts, WIDE_BREAKPOINT } from '@/theme';
+import { fonts, WIDE_BREAKPOINT, useColors, useThemedStyles, type Palette } from '@/theme';
 
 import { BellIcon, BookIcon, PathIcon, SunriseMark } from './Icons';
 
@@ -22,6 +22,7 @@ export function useIsWide(): boolean {
 
 /** Every main screen: the page content, plus the menu (top on a wide website, bottom elsewhere). */
 export function Shell({ children, maxWidth = 640, showNav = true }: { children: ReactNode; maxWidth?: number; showNav?: boolean }) {
+  const styles = useThemedStyles(makeStyles);
   const wide = useIsWide();
   const insets = useSafeAreaInsets();
   return (
@@ -41,12 +42,14 @@ export function Shell({ children, maxWidth = 640, showNav = true }: { children: 
 }
 
 function BottomBar({ bottom }: { bottom: number }) {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const path = usePathname();
   return (
     <View accessibilityRole="tablist" style={[styles.bottom, { paddingBottom: Math.max(bottom, 10) }]}>
       {tabs.map((t) => {
         const on = t.match(path);
-        const color = on ? colors.saffron : colors.muted;
+        const color = on ? colors.primary : colors.muted;
         return (
           <Link key={t.label} href={t.href} asChild>
             <Pressable accessibilityRole="tab" accessibilityState={{ selected: on }} style={styles.tab}>
@@ -61,6 +64,8 @@ function BottomBar({ bottom }: { bottom: number }) {
 }
 
 function TopBar() {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const path = usePathname();
   return (
     <View style={styles.top}>
@@ -68,7 +73,7 @@ function TopBar() {
         <Link href="/" asChild>
           <Pressable accessibilityRole="link" style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <SunriseMark />
-            <Text style={{ fontFamily: fonts.headingBold, fontSize: 24, color: colors.ink }}>Ramayana Daily</Text>
+            <Text style={{ fontFamily: fonts.headingBold, fontSize: 24, color: colors.heading }}>Ramayana Daily</Text>
           </Pressable>
         </Link>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
@@ -77,7 +82,7 @@ function TopBar() {
             return (
               <Link key={t.label} href={t.href} asChild>
                 <Pressable accessibilityRole="link" style={{ paddingVertical: 10, paddingHorizontal: 14 }}>
-                  <Text style={{ fontSize: 15, fontFamily: on ? fonts.uiBold : fonts.ui, color: on ? colors.saffron : '#4A3B30' }}>
+                  <Text style={{ fontSize: 15, fontFamily: on ? fonts.uiBold : fonts.ui, color: on ? colors.primary : colors.body }}>
                     {t.label}
                   </Text>
                 </Pressable>
@@ -87,7 +92,7 @@ function TopBar() {
           {playUrl ? (
             <Link href={playUrl as Href} asChild>
               <Pressable accessibilityRole="link" style={styles.playBtn}>
-                <Text style={{ color: colors.onSaffron, fontFamily: fonts.uiBold, fontSize: 15 }}>Get the Android app</Text>
+                <Text style={{ color: colors.onPrimary, fontFamily: fonts.uiBold, fontSize: 15 }}>Get the Android app</Text>
               </Pressable>
             </Link>
           ) : null}
@@ -98,6 +103,7 @@ function TopBar() {
 }
 
 function Footer() {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.footer}>
       <View style={styles.footerInner}>
@@ -110,19 +116,20 @@ function Footer() {
   );
 }
 
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.ivory },
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.page },
   bottom: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    backgroundColor: colors.paper,
+    backgroundColor: colors.surface,
     paddingTop: 8,
   },
   tab: { alignItems: 'center', justifyContent: 'center', gap: 2, minWidth: 72, minHeight: 48 },
   tabLabel: { fontSize: 12 },
-  top: { borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.paper },
+  top: { borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.surface },
   topInner: {
     width: '100%',
     maxWidth: 1160,
@@ -135,7 +142,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  playBtn: { marginLeft: 8, paddingVertical: 10, paddingHorizontal: 18, borderRadius: 22, backgroundColor: colors.saffron },
+  playBtn: { marginLeft: 8, paddingVertical: 10, paddingHorizontal: 18, borderRadius: 22, backgroundColor: colors.primary },
   footer: { borderTopWidth: 1, borderTopColor: colors.border, marginTop: 40 },
   footerInner: {
     width: '100%',

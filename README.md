@@ -15,7 +15,7 @@ One small part of Valmiki’s Ramayana, every day. One codebase makes both the A
 | Journey | Streak (with one free rest day a week), the 21 days, and the seven Kandas. Also sign out, delete account and the privacy link. |
 | Reminder | Daily reminder time and days (phone only). |
 | Subscription | Yearly or monthly through Google Play. Opens after Day 21. |
-| Sign in | A code by email (8 digits on this project), no password. Saves progress across devices. |
+| Sign in | A code by email (6 digits on this project, valid for 30 minutes), no password. Saves progress across devices. |
 | Privacy | A starting privacy policy, needed for Google Play. |
 
 One new day opens each calendar day. Past days can always be read again.
@@ -52,7 +52,7 @@ Until a day has a picture, the Today screen shows no picture block at all.
 4. Then, in **Authentication > Emails**, put `{{ .Token }}` in both the **Confirm sign up** and the **Magic Link** templates, so the email shows the code (for example: `Your Ramayana Daily code is {{ .Token }}`). A first-time reader gets "Confirm sign up"; a returning reader gets "Magic Link". Save each one.
 5. Open **Project Settings > API Keys**. Copy the **Project URL** and the **Publishable key** (starts with `sb_publishable_`) into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`. Never use the secret key in the app.
 
-The code is 8 digits, set by "Email OTP Length" in the Email provider settings under **Authentication**. The app accepts 6 to 10 digits, so changing this later needs no app update.
+The code is 6 digits (valid for 30 minutes), set by "Email OTP Length" in the Email provider settings under **Authentication**. The app accepts 6 to 10 digits, so changing this later needs no app update.
 
 Until step 3 and 4 are done, sign-in won't work, but the rest of the app does: progress is saved on the device.
 

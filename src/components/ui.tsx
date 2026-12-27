@@ -2,7 +2,7 @@ import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, fonts } from '@/theme';
+import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 type ButtonProps = {
   label: string;
@@ -18,6 +18,8 @@ type ButtonProps = {
 
 /** The rounded saffron button, or an outlined one. Uses a link when given href. */
 export function Button({ label, onPress, href, kind = 'primary', icon, busy, disabled, style, accessibilityLabel }: ButtonProps) {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const inner = (pressed: boolean) => (
     <View
       style={[
@@ -28,8 +30,8 @@ export function Button({ label, onPress, href, kind = 'primary', icon, busy, dis
         (pressed || disabled) && { opacity: 0.75 },
         style,
       ]}>
-      {busy ? <ActivityIndicator color={kind === 'primary' ? colors.onSaffron : colors.saffron} /> : icon}
-      <Text style={[styles.label, kind !== 'primary' && { color: colors.saffron }]}>{label}</Text>
+      {busy ? <ActivityIndicator color={kind === 'primary' ? colors.onPrimary : colors.primary} /> : icon}
+      <Text style={[styles.label, kind !== 'primary' && { color: colors.primary }]}>{label}</Text>
     </View>
   );
   if (href) {
@@ -53,25 +55,31 @@ export function Button({ label, onPress, href, kind = 'primary', icon, busy, dis
   );
 }
 
-export function Eyebrow({ children, color = colors.saffron }: { children: ReactNode; color?: string }) {
+export function Eyebrow({ children, color: colorProp }: { children: ReactNode; color?: string }) {
+  const colors = useColors();
+  const color = colorProp ?? colors.label;
+  const styles = useThemedStyles(makeStyles);
   return <Text style={[styles.eyebrow, { color }]}>{children}</Text>;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const styles = useThemedStyles(makeStyles);
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
 export function ProgressBar({ value, height = 6 }: { value: number; height?: number }) {
+  const colors = useColors();
   return (
     <View style={{ height, borderRadius: height / 2, backgroundColor: colors.track, overflow: 'hidden' }}>
       <View
-        style={{ width: `${Math.round(Math.max(0, Math.min(1, value)) * 100)}%`, height, backgroundColor: colors.ember }}
+        style={{ width: `${Math.round(Math.max(0, Math.min(1, value)) * 100)}%`, height, backgroundColor: colors.accent }}
       />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
   btn: {
     minHeight: 54,
     borderRadius: 27,
@@ -81,14 +89,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  primary: { backgroundColor: colors.saffron },
-  outline: { borderWidth: 1, borderColor: colors.saffron, backgroundColor: 'transparent', minHeight: 50 },
+  primary: { backgroundColor: colors.primary },
+  outline: { borderWidth: 1, borderColor: colors.primary, backgroundColor: 'transparent', minHeight: 50 },
   quiet: { backgroundColor: 'transparent', minHeight: 44 },
-  label: { fontFamily: fonts.uiBold, fontSize: 17, color: colors.onSaffron },
+  label: { fontFamily: fonts.uiBold, fontSize: 17, color: colors.onPrimary },
   eyebrow: { fontFamily: fonts.uiBold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase' },
   card: {
     borderRadius: 20,
-    backgroundColor: colors.white,
+    backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.border,
     padding: 20,

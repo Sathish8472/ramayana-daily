@@ -71,25 +71,25 @@ export function firstUnread(log: ReadLog): number {
 }
 
 /**
- * One new day opens each calendar day: a day opens on the day after the one before it was read.
- * Days already read stay open to read again.
+ * A day opens as soon as the day before it is read, so a reader can go on whenever they like.
+ * Days already read stay open to read again. (`today` is kept so callers need not change.)
  */
-export function isUnlocked(day: number, log: ReadLog, today: string, unlockAll = false): boolean {
+export function isUnlocked(day: number, log: ReadLog, _today: string, unlockAll = false): boolean {
   if (unlockAll || day <= 1 || log[day]) return true;
-  const prev = log[day - 1];
-  return !!prev && prev < today;
+  return !!log[day - 1];
 }
 
 export type TodayPlan =
   | { kind: 'read'; day: number } // a new day to read
-  | { kind: 'doneToday'; day: number; next: number } // read today; next opens tomorrow
+  | { kind: 'doneToday'; day: number; next: number } // read a day today; the next is open if they want more
   | { kind: 'finished'; lastDay: number }; // every written day is read
 
 export function planToday(log: ReadLog, today: string, writtenDays: number, unlockAll = false): TodayPlan {
   const n = firstUnread(log);
   if (n > writtenDays) return { kind: 'finished', lastDay: writtenDays };
-  if (isUnlocked(n, log, today, unlockAll)) return { kind: 'read', day: n };
-  return { kind: 'doneToday', day: n - 1, next: n };
+  // Keep today's screen on the part just read, with a button to go on, instead of jumping ahead.
+  if (!unlockAll && n > 1 && log[n - 1] === today) return { kind: 'doneToday', day: n - 1, next: n };
+  return { kind: 'read', day: n };
 }
 
 /** Joins two logs, keeping the earliest date for each day. */
