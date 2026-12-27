@@ -12,12 +12,12 @@ These notes come from the stories doc. They are not shown in the app. A knowledg
 - Day 10 (Lessons on the riverbank): Please confirm the number. In some editions this is 1.23.2, in others 1.22.2.
 - Day 11 (The forest of Tataka): Please confirm the wording and number of this verse (it may be 1.25.17 or 1.25.18). Valmiki also tells of Lakshmana disfiguring Tataka during the fight. The story leaves that detail out for gentleness; a reviewer may want it added.
 - Day 12 (The gift of divine weapons): This verse is from Narada’s description in chapter 1, chosen to fit today’s theme. Numbering can differ by one in some editions.
-- Day 13 (Guarding the sacred fire): Numbering can differ by one in some editions. The “hundred yojanas” distance is from Valmiki’s text.
+- Day 13 (Guarding the sacred fire): Numbering can differ by one in some editions. The story says Maricha was thrown “far, far away” into the ocean; Valmiki gives the distance as a hundred yojanas.
 - Day 14 (The river from heaven): Numbering can differ by one in some editions. Valmiki tells the Ganga story over several chapters (about 1.38 to 1.44); this is a short version.
 - Day 15 (Ahalya is set free): In many later retellings, Ahalya is turned to stone and Rama’s foot touches the stone. In Valmiki’s text she is not stone; she lives unseen, doing penance. This story follows Valmiki. Please also check that the account of Indra and Ahalya is told with the tone you want for your readers.
 - Day 16 (The king and the sage): Please confirm the verse number (1.56.23 in many editions).
 - Day 17 (The long road to becoming a sage): Numbering can differ by one in some editions. Valmiki tells Vishwamitra’s story over many chapters (about 1.51 to 1.65); this is a short version.
 - Day 18 (Shiva’s bow): Numbering can differ by one in some editions. The bow scene itself is in about 1.66 to 1.67.
-- Day 19 (Two families meet): Numbering can differ by one in some editions. Please confirm the number of cows mentioned; editions describe the gift slightly differently.
+- Day 19 (Two families meet): Numbering can differ by one in some editions. The story no longer gives a number for the cows Dasharatha gave away.
 - Day 20 (The wedding): Please confirm the verse number. It appears as 1.73.26 or 1.73.27 in different editions, and the “like your own shadow” line follows it.
 - Day 21 (Parashurama and the road home): Numbering can differ by one in some editions. Please confirm the detail about Parashurama being related to Vishwamitra, which is how Valmiki’s text has Rama put it.
