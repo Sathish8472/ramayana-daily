@@ -9,7 +9,7 @@ import { Button } from '@/components/ui';
 import { FREE_DAYS } from '@/content';
 import { buyPlan, getPlans, purchasesAvailable, restorePurchases, type Plan } from '@/lib/purchases';
 import { useApp } from '@/state/AppState';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 const perks = [
   'All seven Kandas, one day at a time',
@@ -26,6 +26,8 @@ function close() {
 }
 
 export default function Paywall() {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const { log, premium, setPremium } = useApp();
   const insets = useSafeAreaInsets();
   const [plans, setPlans] = useState<Plan[]>([]);
@@ -68,7 +70,7 @@ export default function Paywall() {
   const chosen = plans.find((p) => p.id === choice);
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.ivory }} contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: colors.page }} contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}>
       <Head title="Continue the journey · Ramayana Daily" />
       <View style={[styles.hero, { paddingTop: insets.top + 36 }]}>
         <View style={styles.inner}>
@@ -88,8 +90,8 @@ export default function Paywall() {
       <View style={[styles.inner, { paddingHorizontal: 24, paddingTop: 22, gap: 12 }]}>
         {perks.map((p) => (
           <View key={p} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-            <CheckIcon size={20} color={colors.ember} />
-            <Text style={{ fontFamily: fonts.ui, fontSize: 15, color: colors.ink, flex: 1 }}>{p}</Text>
+            <CheckIcon size={20} color={colors.accent} />
+            <Text style={{ fontFamily: fonts.ui, fontSize: 15, color: colors.heading, flex: 1 }}>{p}</Text>
           </View>
         ))}
       </View>
@@ -124,24 +126,24 @@ export default function Paywall() {
                     onPress={() => setChoice(p.id)}
                     style={[
                       styles.plan,
-                      { borderWidth: on ? 2 : 1, borderColor: on ? colors.saffron : colors.borderStrong, backgroundColor: on ? colors.selectedBg : colors.white },
+                      { borderWidth: on ? 2 : 1, borderColor: on ? colors.primary : colors.borderStrong, backgroundColor: on ? colors.selectedBg : colors.card },
                     ]}>
-                    <View style={[styles.radio, { borderWidth: on ? 7 : 2, borderColor: on ? colors.saffron : colors.radioOff }]} />
+                    <View style={[styles.radio, { borderWidth: on ? 7 : 2, borderColor: on ? colors.primary : colors.radioOff }]} />
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>
+                      <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.heading }}>
                         {p.kind === 'yearly' ? 'Yearly' : p.kind === 'monthly' ? 'Monthly' : p.title}
                       </Text>
                       <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body, marginTop: 2 }}>
                         {p.kind === 'yearly' ? 'The whole journey, all 365 days' : 'Pay as you go'}
                       </Text>
                     </View>
-                    <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.ink }}>
+                    <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.heading }}>
                       {p.price}
                       {p.kind === 'yearly' ? ' / year' : p.kind === 'monthly' ? ' / month' : ''}
                     </Text>
                     {p.kind === 'yearly' ? (
                       <View style={styles.best}>
-                        <Text style={{ fontFamily: fonts.uiBold, fontSize: 11, color: colors.white }}>Best value</Text>
+                        <Text style={{ fontFamily: fonts.uiBold, fontSize: 11, color: colors.card }}>Best value</Text>
                       </View>
                     ) : null}
                   </Pressable>
@@ -159,7 +161,7 @@ export default function Paywall() {
             </Text>
           </>
         )}
-        {note ? <Text style={[styles.info, { color: colors.saffronDark }]}>{note}</Text> : null}
+        {note ? <Text style={[styles.info, { color: colors.strong }]}>{note}</Text> : null}
 
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 22, paddingTop: 6 }}>
           {purchasesAvailable && !premium ? <Button label="Restore purchase" kind="quiet" onPress={restore} /> : null}
@@ -170,15 +172,16 @@ export default function Paywall() {
   );
 }
 
-const styles = StyleSheet.create({
-  hero: { backgroundColor: colors.indigo, paddingHorizontal: 24, paddingBottom: 28 },
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+  hero: { backgroundColor: colors.thought, paddingHorizontal: 24, paddingBottom: 28 },
   inner: { width: '100%', maxWidth: 520, alignSelf: 'center' },
   close: { position: 'absolute', right: -12, top: -8, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  eyebrow: { fontFamily: fonts.uiBold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.gold },
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 40, color: colors.onIndigo, marginTop: 10, paddingRight: 32 },
-  heroText: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.onIndigoMuted, marginTop: 10 },
+  eyebrow: { fontFamily: fonts.uiBold, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.thoughtLabel },
+  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 40, color: colors.onThought, marginTop: 10, paddingRight: 32 },
+  heroText: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.onThoughtMuted, marginTop: 10 },
   info: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body },
   plan: { minHeight: 76, paddingHorizontal: 16, paddingVertical: 14, borderRadius: 16, flexDirection: 'row', alignItems: 'center', gap: 14 },
-  radio: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.white },
-  best: { position: 'absolute', top: -10, right: 14, backgroundColor: colors.ember, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  radio: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.card },
+  best: { position: 'absolute', top: -10, right: 14, backgroundColor: colors.accent, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
 });

@@ -10,7 +10,7 @@ import { planToday } from '@/lib/journey-logic';
 import { formatTime, type ReminderSettings } from '@/lib/reminder-types';
 import { remindersSupported } from '@/lib/reminders';
 import { useApp } from '@/state/AppState';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 const times = [
   [6, 0],
@@ -24,6 +24,8 @@ const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 const playUrl = process.env.EXPO_PUBLIC_PLAY_STORE_URL;
 
 export default function Reminder() {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const { settings, saveReminder, log, today, streak } = useApp();
   const [r, setR] = useState<ReminderSettings>(settings.reminder);
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'denied'>('idle');
@@ -72,13 +74,13 @@ export default function Reminder() {
 
       <Card style={{ marginTop: 20, paddingVertical: 4 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 60 }}>
-          <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>Remind me every day</Text>
+          <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.heading }}>Remind me every day</Text>
           <Switch
             accessibilityLabel="Remind me every day"
             value={r.enabled}
             onValueChange={(v) => update({ enabled: v })}
-            trackColor={{ true: colors.saffron, false: colors.radioOff }}
-            thumbColor={colors.white}
+            trackColor={{ true: colors.primary, false: colors.radioOff }}
+            thumbColor={colors.card}
           />
         </View>
       </Card>
@@ -97,9 +99,9 @@ export default function Reminder() {
                     onPress={() => update({ hour: h, minute: m })}
                     style={[
                       styles.time,
-                      { borderWidth: on ? 2 : 1, borderColor: on ? colors.saffron : colors.borderStrong, backgroundColor: on ? colors.selectedBg : colors.white },
+                      { borderWidth: on ? 2 : 1, borderColor: on ? colors.primary : colors.borderStrong, backgroundColor: on ? colors.selectedBg : colors.card },
                     ]}>
-                    <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: on ? colors.saffronDark : colors.ink }}>
+                    <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: on ? colors.strong : colors.heading }}>
                       {formatTime(h, m)}
                     </Text>
                   </Pressable>
@@ -121,26 +123,26 @@ export default function Reminder() {
                   onPress={() => update({ days: r.days.map((x, j) => (j === i ? !x : x)) })}
                   style={[
                     styles.dayBtn,
-                    on ? { backgroundColor: colors.saffron } : { borderWidth: 1, borderColor: colors.borderSoft, backgroundColor: colors.white },
+                    on ? { backgroundColor: colors.primary } : { borderWidth: 1, borderColor: colors.borderSoft, backgroundColor: colors.card },
                   ]}>
-                  <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: on ? colors.onSaffron : colors.muted }}>{d[0]}</Text>
+                  <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: on ? colors.onPrimary : colors.muted }}>{d[0]}</Text>
                 </Pressable>
               );
             })}
           </View>
 
           <Text style={[styles.label, { paddingTop: 26 }]}>What you’ll see</Text>
-          <View style={{ borderRadius: 18, backgroundColor: '#EDE6DA', padding: 14 }}>
-            <View style={{ borderRadius: 14, backgroundColor: colors.white, padding: 14, flexDirection: 'row', gap: 12 }}>
+          <View style={{ borderRadius: 18, backgroundColor: colors.verseBg, padding: 14 }}>
+            <View style={{ borderRadius: 14, backgroundColor: colors.card, padding: 14, flexDirection: 'row', gap: 12 }}>
               <View style={styles.notifIcon}>
-                <BookIcon size={20} color={colors.onSaffron} />
+                <BookIcon size={20} color={colors.onPrimary} />
               </View>
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                   <Text style={{ fontFamily: fonts.ui, fontSize: 12, color: colors.muted }}>Ramayana Daily</Text>
                   <Text style={{ fontFamily: fonts.ui, fontSize: 12, color: colors.muted }}>{formatTime(r.hour, r.minute)}</Text>
                 </View>
-                <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: colors.ink, marginTop: 2 }}>
+                <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: colors.heading, marginTop: 2 }}>
                   {next ? `Day ${next.day} is ready: ${next.title}` : 'Ramayana Daily'}
                 </Text>
                 <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body, marginTop: 2 }}>
@@ -159,7 +161,7 @@ export default function Reminder() {
       <View style={{ marginTop: 24, gap: 10 }}>
         <Button label={status === 'saved' ? 'Saved' : 'Save'} onPress={save} busy={status === 'saving'} />
         {status === 'denied' ? (
-          <Text style={{ fontFamily: fonts.ui, fontSize: 14, lineHeight: 21, color: colors.saffronDark, textAlign: 'center' }}>
+          <Text style={{ fontFamily: fonts.ui, fontSize: 14, lineHeight: 21, color: colors.strong, textAlign: 'center' }}>
             Notifications are turned off for Ramayana Daily. To get reminders, allow them in your phone’s Settings, then
             save again.
           </Text>
@@ -169,10 +171,11 @@ export default function Reminder() {
   );
 }
 
-const styles = StyleSheet.create({
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.ink },
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.heading },
   lead: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body },
-  label: { fontFamily: fonts.uiBold, fontSize: 15, color: colors.ink, paddingTop: 22, paddingBottom: 8 },
+  label: { fontFamily: fonts.uiBold, fontSize: 15, color: colors.heading, paddingTop: 22, paddingBottom: 8 },
   timeGrid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 },
   time: { minHeight: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   dayBtn: { flex: 1, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
@@ -180,7 +183,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: colors.saffron,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },

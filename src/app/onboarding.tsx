@@ -9,7 +9,7 @@ import { defaultReminder, formatTime } from '@/lib/reminder-types';
 import { remindersSupported } from '@/lib/reminders';
 import { supabase } from '@/lib/supabase';
 import { useApp } from '@/state/AppState';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 const times = [
   { id: 'm', label: 'Morning', hour: 6, minute: 30 },
@@ -26,6 +26,8 @@ const perks = [
 ];
 
 export default function Onboarding() {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const { finishOnboarding } = useApp();
   const insets = useSafeAreaInsets();
   const steps = remindersSupported ? 3 : 2;
@@ -51,7 +53,7 @@ export default function Onboarding() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.ivory }}
+      style={{ flex: 1, backgroundColor: colors.page }}
       contentContainerStyle={[styles.wrap, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 28 }]}>
       <View style={styles.inner}>
         <View style={styles.topRow}>
@@ -63,7 +65,7 @@ export default function Onboarding() {
                   height: 6,
                   borderRadius: 3,
                   width: i === step ? 22 : 6,
-                  backgroundColor: i <= step ? colors.saffron : colors.borderStrong,
+                  backgroundColor: i <= step ? colors.primary : colors.borderStrong,
                 }}
               />
             ))}
@@ -102,7 +104,7 @@ export default function Onboarding() {
                       <p.Icon />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>{p.title}</Text>
+                      <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.heading }}>{p.title}</Text>
                       <Text style={{ fontFamily: fonts.ui, fontSize: 14, lineHeight: 21, color: colors.body, marginTop: 2 }}>
                         {p.sub}
                       </Text>
@@ -132,9 +134,9 @@ export default function Onboarding() {
                       onPress={() => setTime(t.id)}
                       style={[
                         styles.option,
-                        { borderWidth: on ? 2 : 1, borderColor: on ? colors.saffron : colors.borderStrong, backgroundColor: on ? colors.selectedBg : colors.white },
+                        { borderWidth: on ? 2 : 1, borderColor: on ? colors.primary : colors.borderStrong, backgroundColor: on ? colors.selectedBg : colors.card },
                       ]}>
-                      <Text style={{ fontSize: 16, color: colors.ink }}>
+                      <Text style={{ fontSize: 16, color: colors.heading }}>
                         <Text style={{ fontFamily: fonts.uiBold }}>{t.label}</Text>
                         <Text style={{ fontFamily: fonts.ui, color: colors.muted }}>
                           {t.id === 'x' ? '' : `  ${formatTime(t.hour, t.minute)}`}
@@ -146,8 +148,8 @@ export default function Onboarding() {
                           height: 20,
                           borderRadius: 10,
                           borderWidth: on ? 6 : 2,
-                          borderColor: on ? colors.saffron : colors.radioOff,
-                          backgroundColor: colors.white,
+                          borderColor: on ? colors.primary : colors.radioOff,
+                          backgroundColor: colors.card,
                         }}
                       />
                     </Pressable>
@@ -167,7 +169,7 @@ export default function Onboarding() {
           {supabase ? (
             <Pressable accessibilityRole="link" onPress={() => router.push('/sign-in')} style={{ paddingVertical: 8 }}>
               <Text style={{ textAlign: 'center', fontFamily: fonts.ui, fontSize: 14, color: colors.muted }}>
-                Already reading? <Text style={{ fontFamily: fonts.uiBold, color: colors.saffron }}>Sign in</Text>
+                Already reading? <Text style={{ fontFamily: fonts.uiBold, color: colors.primary }}>Sign in</Text>
               </Text>
             </Pressable>
           ) : null}
@@ -177,19 +179,20 @@ export default function Onboarding() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
   wrap: { flexGrow: 1, paddingHorizontal: 28 },
   inner: { flex: 1, width: '100%', maxWidth: 480, alignSelf: 'center' },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 44 },
   body: { flex: 1, justifyContent: 'center', paddingVertical: 32 },
-  brand: { fontFamily: fonts.uiBold, fontSize: 13, letterSpacing: 1.8, textTransform: 'uppercase', color: colors.saffron },
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 41, color: colors.ink },
-  lead: { fontFamily: fonts.story, fontSize: 17, lineHeight: 27, color: '#4A3B30', textAlign: 'center' },
+  brand: { fontFamily: fonts.uiBold, fontSize: 13, letterSpacing: 1.8, textTransform: 'uppercase', color: colors.label },
+  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 41, color: colors.heading },
+  lead: { fontFamily: fonts.story, fontSize: 17, lineHeight: 27, color: colors.body, textAlign: 'center' },
   perkIcon: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: colors.cream,
+    backgroundColor: colors.tint,
     alignItems: 'center',
     justifyContent: 'center',
   },

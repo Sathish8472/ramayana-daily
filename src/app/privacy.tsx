@@ -2,7 +2,7 @@ import { Linking, Text, View } from 'react-native';
 
 import { Head } from '@/components/Head';
 import { Shell } from '@/components/Shell';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors } from '@/theme';
 
 // Keep this in step with site/privacy.html, the public page linked from Google Play.
 const EMAIL = 'shanox.business@gmail.com';
@@ -56,12 +56,13 @@ const sections: [string, string[]][] = [
 ];
 
 export default function Privacy() {
+  const colors = useColors();
   return (
     <Shell>
       <Head title="Privacy policy · Ramayana Daily" description="How Ramayana Daily uses and protects your information." />
       <View style={{ maxWidth: 680, gap: 18 }}>
         <View style={{ gap: 4 }}>
-          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 36, color: colors.ink }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 36, color: colors.heading }}>
             Privacy policy
           </Text>
           <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.muted }}>
@@ -74,7 +75,7 @@ export default function Privacy() {
         </Text>
         {sections.map(([h, paras]) => (
           <View key={h} style={{ gap: 6 }}>
-            <Text accessibilityRole="header" style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>
+            <Text accessibilityRole="header" style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.heading }}>
               {h}
             </Text>
             {paras.map((p) => (
@@ -87,7 +88,7 @@ export default function Privacy() {
         <Text
           accessibilityRole="link"
           onPress={() => Linking.openURL(`mailto:${EMAIL}`)}
-          style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.saffron, paddingVertical: 10 }}>
+          style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.primary, paddingVertical: 10 }}>
           Email {EMAIL}
         </Text>
       </View>

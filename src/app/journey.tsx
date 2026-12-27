@@ -10,12 +10,14 @@ import { episodes, FREE_DAYS, kandas, UNLOCK_ALL } from '@/content';
 import { addDays, computeStreak, isUnlocked, weekStart } from '@/lib/journey-logic';
 import { deleteAccount, supabase } from '@/lib/supabase';
 import { useApp } from '@/state/AppState';
-import { colors, fonts } from '@/theme';
+import { fonts, useColors, useThemedStyles, type Palette } from '@/theme';
 
 const weekLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const weekNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export default function Journey() {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
   const { log, today, streak, settings, premium, user, signOut } = useApp();
   const readDates = new Set(Object.values(log));
   const rest = new Set(computeStreak(log, today).restDays);
@@ -34,13 +36,13 @@ export default function Journey() {
         <View style={styles.streakCard}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
             <View style={styles.flameCircle}>
-              <FlameIcon size={28} color={colors.gold} />
+              <FlameIcon size={28} color={colors.thoughtLabel} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: fonts.uiBold, fontSize: 26, color: colors.onIndigo }}>
+              <Text style={{ fontFamily: fonts.uiBold, fontSize: 26, color: colors.onThought }}>
                 {streak} day streak
               </Text>
-              <Text style={{ fontFamily: fonts.ui, fontSize: 14, color: colors.onIndigoMuted }}>
+              <Text style={{ fontFamily: fonts.ui, fontSize: 14, color: colors.onThoughtMuted }}>
                 Your best: {best} {best === 1 ? 'day' : 'days'}. Keep the lamp lit.
               </Text>
             </View>
@@ -57,21 +59,21 @@ export default function Journey() {
                   style={{ alignItems: 'center', gap: 6, flex: 1 }}
                   accessible
                   accessibilityLabel={`${weekNames[i]}: ${done ? 'read' : isRest ? 'rest day' : isToday ? 'today' : 'not read'}`}>
-                  <Text style={{ fontFamily: fonts.ui, fontSize: 12, color: colors.onIndigoMuted }}>{l}</Text>
+                  <Text style={{ fontFamily: fonts.ui, fontSize: 12, color: colors.onThoughtMuted }}>{l}</Text>
                   <View
                     style={[
                       styles.weekDot,
-                      done && { backgroundColor: colors.gold, borderWidth: 0 },
-                      !done && isToday && { borderWidth: 2, borderColor: colors.gold },
-                      isRest && { borderStyle: 'dashed', borderColor: colors.gold },
+                      done && { backgroundColor: colors.thoughtLabel, borderWidth: 0 },
+                      !done && isToday && { borderWidth: 2, borderColor: colors.thoughtLabel },
+                      isRest && { borderStyle: 'dashed', borderColor: colors.thoughtLabel },
                     ]}>
-                    <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, color: colors.indigo }}>{done ? '✓' : ''}</Text>
+                    <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, color: colors.thought }}>{done ? '✓' : ''}</Text>
                   </View>
                 </View>
               );
             })}
           </View>
-          <Text style={{ fontFamily: fonts.ui, fontSize: 12, lineHeight: 18, color: colors.onIndigoMuted, marginTop: 14 }}>
+          <Text style={{ fontFamily: fonts.ui, fontSize: 12, lineHeight: 18, color: colors.onThoughtMuted, marginTop: 14 }}>
             Missed a day? One free “rest day” a week keeps your streak safe.
           </Text>
         </View>
@@ -96,10 +98,10 @@ export default function Journey() {
               <View
                 style={[
                   styles.cell,
-                  done && { backgroundColor: colors.saffron },
-                  isNext && { backgroundColor: colors.white, borderWidth: 2, borderColor: colors.saffron },
+                  done && { backgroundColor: colors.primary },
+                  isNext && { backgroundColor: colors.card, borderWidth: 2, borderColor: colors.primary },
                 ]}>
-                <Text style={[styles.cellText, { color: done ? colors.onSaffron : isNext ? colors.saffron : colors.muted }]}>
+                <Text style={[styles.cellText, { color: done ? colors.onPrimary : isNext ? colors.primary : colors.muted }]}>
                   {e.day}
                 </Text>
               </View>
@@ -119,8 +121,8 @@ export default function Journey() {
           })}
         </View>
         <View style={{ flexDirection: 'row', gap: 16, marginTop: 12, flexWrap: 'wrap' }}>
-          <Legend swatch={{ backgroundColor: colors.saffron }} label="Read" />
-          <Legend swatch={{ borderWidth: 2, borderColor: colors.saffron }} label="Ready" />
+          <Legend swatch={{ backgroundColor: colors.primary }} label="Read" />
+          <Legend swatch={{ borderWidth: 2, borderColor: colors.primary }} label="Ready" />
           <Legend swatch={{ backgroundColor: colors.track }} label="Coming up" />
         </View>
 
@@ -132,15 +134,15 @@ export default function Journey() {
                 <View
                   style={[
                     styles.kandaDot,
-                    i === 0 ? { backgroundColor: colors.ember } : { borderWidth: 1, borderColor: colors.borderSoft, backgroundColor: colors.white },
+                    i === 0 ? { backgroundColor: colors.accent } : { borderWidth: 1, borderColor: colors.borderSoft, backgroundColor: colors.card },
                   ]}>
-                  <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, color: i === 0 ? colors.white : colors.muted }}>{i + 1}</Text>
+                  <Text style={{ fontFamily: fonts.uiBold, fontSize: 13, color: i === 0 ? colors.card : colors.muted }}>{i + 1}</Text>
                 </View>
                 <View style={{ flex: 1, width: 2, minHeight: 22, backgroundColor: i === 6 ? 'transparent' : colors.borderStrong }} />
               </View>
               <View style={{ paddingBottom: 18, flex: 1 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>{k.name}</Text>
+                  <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.heading }}>{k.name}</Text>
                   {i > 0 && !premium ? <LockIcon /> : null}
                 </View>
                 <Text style={{ fontFamily: fonts.ui, fontSize: 13, lineHeight: 19, color: colors.body, marginTop: 2 }}>
@@ -180,6 +182,7 @@ export default function Journey() {
 
 /** Google Play requires a way to delete the account inside the app. Asks once more before deleting. */
 function DeleteAccount() {
+  const styles = useThemedStyles(makeStyles);
   const [stage, setStage] = useState<'idle' | 'confirm' | 'busy' | 'failed'>('idle');
 
   const remove = async () => {
@@ -203,6 +206,7 @@ function DeleteAccount() {
 }
 
 function Legend({ swatch, label }: { swatch: object; label: string }) {
+  const colors = useColors();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
       <View style={[{ width: 12, height: 12, borderRadius: 4 }, swatch]} />
@@ -211,15 +215,16 @@ function Legend({ swatch, label }: { swatch: object; label: string }) {
   );
 }
 
-const styles = StyleSheet.create({
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.ink },
-  h2: { fontFamily: fonts.heading, fontSize: 26, color: colors.ink },
-  streakCard: { marginTop: 16, borderRadius: 20, backgroundColor: colors.indigo, padding: 20 },
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
+  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.heading },
+  h2: { fontFamily: fonts.heading, fontSize: 26, color: colors.heading },
+  streakCard: { marginTop: 16, borderRadius: 20, backgroundColor: colors.thought, padding: 20 },
   flameCircle: {
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: colors.indigoSoft,
+    backgroundColor: colors.thoughtSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -229,7 +234,7 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: colors.indigoLine,
+    borderColor: colors.thoughtLine,
     alignItems: 'center',
     justifyContent: 'center',
   },

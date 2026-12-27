@@ -6,9 +6,9 @@ import { FREE_DAYS, getEpisode, readMinutes, TOTAL_PLANNED_DAYS, type Episode } 
 import { isUnlocked } from '@/lib/journey-logic';
 import { pictures } from '@/content/pictures';
 import { useApp } from '@/state/AppState';
-import { colors, fonts, textSizes } from '@/theme';
+import { fonts, textSizes, useColors, useThemedStyles, type Palette } from '@/theme';
 
-import { CheckIcon, FlameIcon } from './Icons';
+import { CheckIcon, FlameIcon, MoonIcon, SunIcon } from './Icons';
 import { useIsWide } from './Shell';
 import { Button, Card, Eyebrow, ProgressBar } from './ui';
 
@@ -18,7 +18,10 @@ function longDate(key: string): string {
 }
 
 export function EpisodeView({ episode }: { episode: Episode }) {
-  const { log, today, streak, settings, setTextSize, markRead } = useApp();
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
+  const { log, today, streak, settings, setTextSize, setTheme, markRead } = useApp();
+  const night = settings.theme === 'dark';
   const wide = useIsWide();
   const fs = textSizes[settings.textSize] ?? textSizes[0];
   const readOn = log[episode.day];
@@ -49,7 +52,15 @@ export function EpisodeView({ episode }: { episode: Episode }) {
           accessibilityLabel={`Change text size. Now size ${settings.textSize + 1} of ${textSizes.length}`}
           onPress={() => setTextSize((settings.textSize + 1) % textSizes.length)}
           style={styles.aa}>
-          <Text style={{ fontFamily: fonts.headingBold, fontSize: 20, color: colors.ink }}>Aa</Text>
+          <Text style={{ fontFamily: fonts.headingBold, fontSize: 20, color: colors.heading }}>Aa</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityState={{ checked: night }}
+          accessibilityLabel="Night mode"
+          onPress={() => setTheme(night ? 'light' : 'dark')}
+          style={styles.aa}>
+          {night ? <SunIcon /> : <MoonIcon />}
         </Pressable>
       </View>
     </View>
@@ -86,21 +97,21 @@ export function EpisodeView({ episode }: { episode: Episode }) {
       </Text>
       <Text style={styles.translit}>{episode.verse.transliteration}</Text>
       <View style={{ height: 1, backgroundColor: colors.verseRule, marginVertical: 16 }} />
-      <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: colors.ink }}>Meaning</Text>
+      <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: colors.heading }}>Meaning</Text>
       <Text style={[styles.meaning, { fontSize: fs - 1, lineHeight: (fs - 1) * 1.6 }]}>{episode.verse.meaning}</Text>
     </View>
   );
 
   const thought = (
     <View style={styles.thought}>
-      <Eyebrow color={colors.gold}>Thought for today</Eyebrow>
+      <Eyebrow color={colors.thoughtLabel}>Thought for today</Eyebrow>
       <Text style={styles.thoughtText}>{episode.thought}</Text>
     </View>
   );
 
   const reflect = (
     <Card style={{ marginTop: 16, maxWidth: 680 }}>
-      <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.ink }}>Reflect</Text>
+      <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.heading }}>Reflect</Text>
       <Text style={[styles.reflect, { fontSize: fs - 1, lineHeight: (fs - 1) * 1.6 }]}>{episode.reflect}</Text>
     </Card>
   );
@@ -109,7 +120,7 @@ export function EpisodeView({ episode }: { episode: Episode }) {
     <View style={{ marginTop: 22, maxWidth: 680, gap: 10 }}>
       {readOn ? (
         <View style={styles.readNote}>
-          <CheckIcon color={colors.saffron} />
+          <CheckIcon color={colors.primary} />
           <Text style={styles.readNoteText}>{readOn === today ? 'Read today. Well done.' : `Read on ${longDate(readOn)}.`}</Text>
         </View>
       ) : (
@@ -174,15 +185,16 @@ export function EpisodeView({ episode }: { episode: Episode }) {
 }
 
 function StreakCard() {
+  const colors = useColors();
   const { streak, log } = useApp();
   const read = Object.keys(log).filter((d) => Number(d) <= FREE_DAYS).length;
   return (
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>Your streak</Text>
+        <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.heading }}>Your streak</Text>
         <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center' }}>
           <FlameIcon />
-          <Text style={{ fontFamily: fonts.uiBold, color: colors.saffronDark }}>
+          <Text style={{ fontFamily: fonts.uiBold, color: colors.strong }}>
             {streak} {streak === 1 ? 'day' : 'days'}
           </Text>
         </View>
@@ -198,7 +210,8 @@ function StreakCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) =>
+  StyleSheet.create({
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   date: { fontFamily: fonts.ui, fontSize: 13, color: colors.muted, marginTop: 2 },
   streakChip: {
@@ -208,38 +221,38 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 12,
     borderRadius: 22,
-    backgroundColor: colors.cream,
+    backgroundColor: colors.tint,
   },
-  streakText: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.saffronDark },
+  streakText: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.strong },
   aa: {
     width: 44,
     height: 44,
     borderRadius: 22,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    backgroundColor: colors.white,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
   picture: { width: '100%', borderRadius: 20, overflow: 'hidden', backgroundColor: colors.picture },
-  title: { fontFamily: fonts.heading, fontSize: 38, lineHeight: 44, color: colors.ink },
+  title: { fontFamily: fonts.heading, fontSize: 38, lineHeight: 44, color: colors.heading },
   titleWide: { fontSize: 60, lineHeight: 66 },
   meta: { fontFamily: fonts.ui, fontSize: 14, color: colors.muted, marginTop: 6 },
-  story: { fontFamily: fonts.story, color: colors.storyText, marginBottom: 16 },
+  story: { fontFamily: fonts.story, color: colors.story, marginBottom: 16 },
   verse: { borderRadius: 20, backgroundColor: colors.verseBg, padding: 22, marginTop: 8 },
-  sanskrit: { fontFamily: fonts.verse, fontSize: 19, lineHeight: 34, color: colors.ink, marginTop: 14 },
+  sanskrit: { fontFamily: fonts.verse, fontSize: 19, lineHeight: 34, color: colors.heading, marginTop: 14 },
   translit: { fontFamily: fonts.storyItalic, fontSize: 15, lineHeight: 24, color: colors.body, marginTop: 10 },
-  meaning: { fontFamily: fonts.story, color: colors.ink, marginTop: 6 },
-  thought: { borderRadius: 20, backgroundColor: colors.indigo, padding: 24, alignItems: 'center' },
+  meaning: { fontFamily: fonts.story, color: colors.heading, marginTop: 6 },
+  thought: { borderRadius: 20, backgroundColor: colors.thought, padding: 24, alignItems: 'center' },
   thoughtText: {
     fontFamily: fonts.heading,
     fontSize: 28,
     lineHeight: 34,
-    color: colors.onIndigo,
+    color: colors.onThought,
     textAlign: 'center',
     marginTop: 10,
   },
-  reflect: { fontFamily: fonts.story, color: colors.storyText, marginTop: 6 },
+  reflect: { fontFamily: fonts.story, color: colors.story, marginTop: 6 },
   readNote: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -247,8 +260,8 @@ const styles = StyleSheet.create({
     gap: 8,
     minHeight: 54,
     borderRadius: 27,
-    backgroundColor: colors.cream,
+    backgroundColor: colors.tint,
   },
-  readNoteText: { fontFamily: fonts.uiBold, fontSize: 16, color: colors.saffronDark },
+  readNoteText: { fontFamily: fonts.uiBold, fontSize: 16, color: colors.strong },
   tomorrow: { fontFamily: fonts.ui, fontSize: 14, color: colors.muted, textAlign: 'center' },
 });
