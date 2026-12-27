@@ -36,15 +36,23 @@ export const episodes: Episode[] = balaKanda as Episode[];
 /** Days 1 to 21 are free. Every later day needs a subscription. */
 export const FREE_DAYS = 21;
 
-/** The full journey, once every Kanda is written. */
-export const TOTAL_PLANNED_DAYS = 365;
 
 export function getEpisode(day: number): Episode | undefined {
   return episodes.find((e) => e.day === day);
 }
 
+/** Reading time at 150 words a minute, counting what the page shows. */
 export function readMinutes(e: Episode): number {
-  const words = e.story.join(' ').split(/\s+/).length;
+  const parts: string[] = e.body
+    ? [
+        e.hook ?? '',
+        ...e.body.map((b) =>
+          typeof b === 'string' ? b : 'h' in b ? b.h : 'quote' in b ? b.quote : 'note' in b ? b.note : 'list' in b ? b.list.join(' ') : b.big,
+        ),
+        ...(e.keyPoints ?? []),
+      ]
+    : e.story;
+  const words = parts.join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 150));
 }
 
