@@ -146,7 +146,7 @@ export default function Reminder() {
                   {next ? `Day ${next.day} is ready: ${next.title}` : 'Ramayana Daily'}
                 </Text>
                 <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body, marginTop: 2 }}>
-                  Five quiet minutes with Rama.{streak > 0 ? ` Your streak is ${streak} ${streak === 1 ? 'day' : 'days'}.` : ''}
+                  Seven quiet minutes with Rama.{streak > 0 ? ` Your streak is ${streak} ${streak === 1 ? 'day' : 'days'}.` : ''}
                 </Text>
               </View>
             </View>

@@ -82,7 +82,7 @@ export default function Paywall() {
             {finishedFree ? 'You’ve read 21 days. The forest awaits.' : 'The first 21 days are free.'}
           </Text>
           <Text style={styles.heroText}>
-            Continue with Rama into Ayodhya Kanda and all 365 days of the journey.
+            Continue with Rama into Ayodhya Kanda and the rest of the journey.
           </Text>
         </View>
       </View>
@@ -134,7 +134,7 @@ export default function Paywall() {
                         {p.kind === 'yearly' ? 'Yearly' : p.kind === 'monthly' ? 'Monthly' : p.title}
                       </Text>
                       <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body, marginTop: 2 }}>
-                        {p.kind === 'yearly' ? 'The whole journey, all 365 days' : 'Pay as you go'}
+                        {p.kind === 'yearly' ? 'The whole journey, every day' : 'Pay as you go'}
                       </Text>
                     </View>
                     <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.heading }}>

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { FREE_DAYS, getEpisode, readMinutes, TOTAL_PLANNED_DAYS, type Block, type Episode } from '@/content';
+import { FREE_DAYS, getEpisode, readMinutes, type Block, type Episode } from '@/content';
 import { isUnlocked } from '@/lib/journey-logic';
 import { pictures } from '@/content/pictures';
 import { useApp } from '@/state/AppState';
@@ -41,7 +41,7 @@ export function EpisodeView({ episode }: { episode: Episode }) {
     <View style={styles.headerRow}>
       <View style={{ flex: 1 }}>
         <Eyebrow>
-          {episode.kanda} · Day {episode.day} of {TOTAL_PLANNED_DAYS}
+          {episode.kanda} · Day {episode.day}
         </Eyebrow>
         <Text style={styles.date}>{longDate(today)}</Text>
       </View>
