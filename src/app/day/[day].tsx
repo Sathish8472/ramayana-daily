@@ -26,7 +26,7 @@ export default function DayScreen() {
       <Shell>
         <Head title={`Day ${day}: ${episode.title} · Ramayana Daily`} />
         <View style={{ gap: 16, paddingTop: 40, maxWidth: 680 }}>
-          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 36, color: colors.heading }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 30, color: colors.heading }}>
             Day {day} is not open yet
           </Text>
           <Text style={{ fontFamily: fonts.story, fontSize: 18, lineHeight: 30, color: colors.story }}>

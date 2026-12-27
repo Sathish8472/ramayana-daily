@@ -1,14 +1,16 @@
 import { Image } from 'expo-image';
 import { Link, router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
-import { FREE_DAYS, getEpisode, readMinutes, TOTAL_PLANNED_DAYS, type Episode } from '@/content';
+import { FREE_DAYS, getEpisode, readMinutes, TOTAL_PLANNED_DAYS, type Block, type Episode } from '@/content';
 import { isUnlocked } from '@/lib/journey-logic';
 import { pictures } from '@/content/pictures';
 import { useApp } from '@/state/AppState';
-import { fonts, textSizes, useColors, useThemedStyles, type Palette } from '@/theme';
+import { fonts, storyFonts, textSizes, useColors, useThemedStyles, type Palette, type StoryFontId } from '@/theme';
 
-import { CheckIcon, FlameIcon, MoonIcon, SunIcon } from './Icons';
+import { CheckIcon, FlameIcon, InfoIcon, MoonIcon, SunIcon } from './Icons';
 import { useIsWide } from './Shell';
 import { Button, Card, Eyebrow, ProgressBar } from './ui';
 
@@ -20,10 +22,13 @@ function longDate(key: string): string {
 export function EpisodeView({ episode }: { episode: Episode }) {
   const colors = useColors();
   const styles = useThemedStyles(makeStyles);
-  const { log, today, streak, settings, setTextSize, setTheme, markRead } = useApp();
+  const { log, today, streak, settings, setTheme, markRead } = useApp();
+  const [panelOpen, setPanelOpen] = useState(false);
   const night = settings.theme === 'dark';
   const wide = useIsWide();
-  const fs = textSizes[settings.textSize] ?? textSizes[0];
+  const sf = storyFonts[settings.storyFont ?? 'A'] ?? storyFonts.A;
+  const base = textSizes[settings.textSize] ?? textSizes[0];
+  const fs = wide ? base + 1 : base;
   const readOn = log[episode.day];
   const next = getEpisode(episode.day + 1);
 
@@ -49,10 +54,11 @@ export function EpisodeView({ episode }: { episode: Episode }) {
         </Link>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Change text size. Now size ${settings.textSize + 1} of ${textSizes.length}`}
-          onPress={() => setTextSize((settings.textSize + 1) % textSizes.length)}
-          style={styles.aa}>
-          <Text style={{ fontFamily: fonts.headingBold, fontSize: 20, color: colors.heading }}>Aa</Text>
+          accessibilityState={{ expanded: panelOpen }}
+          accessibilityLabel="Text size and font"
+          onPress={() => setPanelOpen((o) => !o)}
+          style={[styles.aa, panelOpen && styles.aaOn]}>
+          <Text style={{ fontFamily: sf.bold, fontSize: 18, color: panelOpen ? colors.onPrimary : colors.heading }}>Aa</Text>
         </Pressable>
         <Pressable
           accessibilityRole="switch"
@@ -79,43 +85,63 @@ export function EpisodeView({ episode }: { episode: Episode }) {
     </View>
   ) : null;
 
+  const para = { fontFamily: sf.regular, fontSize: fs, lineHeight: Math.round(fs * 1.7), color: colors.story };
+
+  const titleBlock = (
+    <View style={{ marginTop: 22, gap: 8 }}>
+      <Text accessibilityRole="header" style={[styles.title, { fontFamily: sf.bold }, wide && styles.titleWide]}>
+        {episode.title}
+      </Text>
+      <Text style={styles.meta}>
+        {episode.subtitle ? `${episode.subtitle} · ` : ''}
+        {readMinutes(episode)} min read
+      </Text>
+    </View>
+  );
+
+  // The new layout uses body blocks. Older episodes only have plain paragraphs.
+  const paragraphs = episode.hook && episode.story[0] === episode.hook ? episode.story.slice(1) : episode.story;
+  const blocks: Block[] = episode.body ?? paragraphs;
+
   const story = (
-    <View style={{ marginTop: 22, maxWidth: 680 }}>
-      {episode.story.map((p, i) => (
-        <Text key={i} style={[styles.story, { fontSize: wide ? fs + 2 : fs, lineHeight: (wide ? fs + 2 : fs) * 1.72 }]}>
-          {p}
+    <View style={{ marginTop: 20, maxWidth: 680, gap: 16 }}>
+      {episode.hook ? (
+        <Text style={[styles.hook, { fontFamily: sf.italic, fontSize: fs + 2, lineHeight: Math.round((fs + 2) * 1.5) }]}>
+          {episode.hook}
         </Text>
+      ) : null}
+      {blocks.map((b, i) => (
+        <StoryBlock key={i} block={b} para={para} fontBold={sf.bold} fontItalic={sf.italic} fs={fs} />
       ))}
     </View>
   );
 
+  const keyPoints = episode.keyPoints?.length ? (
+    <View style={[styles.points, { maxWidth: 680 }]}>
+      <Eyebrow>Today in {episode.keyPoints.length === 3 ? 'three' : episode.keyPoints.length} points</Eyebrow>
+      {episode.keyPoints.map((pt, i) => (
+        <View key={i} style={{ flexDirection: 'row', gap: 10 }}>
+          <Text style={[para, styles.pointNum, { lineHeight: Math.round((fs - 1) * 1.55) }]}>{i + 1}.</Text>
+          <Text style={[para, { flex: 1, fontSize: fs - 1, lineHeight: Math.round((fs - 1) * 1.55) }]}>{pt}</Text>
+        </View>
+      ))}
+    </View>
+  ) : null;
+
   const verse = (
     <View style={styles.verse}>
       <Eyebrow>Verse of the day · {episode.verse.ref}</Eyebrow>
-      <Text style={styles.sanskrit}>
-        {episode.verse.sanskrit}
-      </Text>
-      <Text style={styles.translit}>{episode.verse.transliteration}</Text>
+      <Text style={styles.sanskrit}>{episode.verse.sanskrit}</Text>
+      <Text style={[styles.translit, { fontFamily: sf.italic }]}>{episode.verse.transliteration}</Text>
       <View style={{ height: 1, backgroundColor: colors.verseRule, marginVertical: 16 }} />
       <Text style={{ fontFamily: fonts.uiBold, fontSize: 14, color: colors.heading }}>Meaning</Text>
-      <Text style={[styles.meaning, { fontSize: fs - 1, lineHeight: (fs - 1) * 1.6 }]}>{episode.verse.meaning}</Text>
+      <Text style={[para, { color: colors.heading, marginTop: 6, fontSize: fs - 1, lineHeight: Math.round((fs - 1) * 1.6) }]}>
+        {episode.verse.meaning}
+      </Text>
     </View>
   );
 
-  const thought = (
-    <View style={styles.thought}>
-      <Eyebrow color={colors.thoughtLabel}>Thought for today</Eyebrow>
-      <Text style={styles.thoughtText}>{episode.thought}</Text>
-    </View>
-  );
-
-  const reflect = (
-    <Card style={{ marginTop: 16, maxWidth: 680 }}>
-      <Text style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.heading }}>Reflect</Text>
-      <Text style={[styles.reflect, { fontSize: fs - 1, lineHeight: (fs - 1) * 1.6 }]}>{episode.reflect}</Text>
-    </Card>
-  );
-
+  const nextOpen = !!readOn && !!next && !log[next.day] && isUnlocked(next.day, log, today);
   const done = (
     <View style={{ marginTop: 22, maxWidth: 680, gap: 10 }}>
       {readOn ? (
@@ -126,44 +152,43 @@ export function EpisodeView({ episode }: { episode: Episode }) {
       ) : (
         <Button label="I’ve read today’s part" onPress={onRead} icon={<CheckIcon />} />
       )}
-      {readOn && next && !log[next.day] && isUnlocked(next.day, log, today) ? (
-        <Button label={`Read Day ${next.day} now`} href={`/day/${next.day}`} kind="outline" />
-      ) : null}
-      <Text style={styles.tomorrow}>
-        {next
-          ? `Next: Day ${next.day}, ${next.title}${readOn === today && !log[next.day] ? '. Read it now, or come back tomorrow.' : ''}`
-          : episode.day >= FREE_DAYS
-            ? 'This is the end of Bala Kanda.'
-            : ''}
-      </Text>
+      {nextOpen ? <Button label={`Read Day ${next!.day} now`} href={`/day/${next!.day}`} kind="outline" /> : null}
+      {!next && episode.day >= FREE_DAYS ? <Text style={styles.tomorrow}>This is the end of Bala Kanda.</Text> : null}
     </View>
   );
 
-  const titleBlock = (
-    <View style={{ marginTop: 22 }}>
-      <Text accessibilityRole="header" style={[styles.title, wide && styles.titleWide]}>
-        {episode.title}
-      </Text>
-      <Text style={styles.meta}>
-        {readMinutes(episode)} min read · {episode.weekTitle}
-      </Text>
+  // What comes next: the story file's teaser if it has one, else just the next title.
+  const upNext = next ? (
+    <View style={[styles.upNext, { maxWidth: 680 }]}>
+      <Eyebrow>
+        {readOn === today && !log[next.day] ? 'Tomorrow' : 'Next'} · Day {next.day}
+      </Eyebrow>
+      <Text style={[styles.upNextTitle, { fontFamily: sf.bold }]}>{episode.tomorrow?.title ?? next.title}</Text>
+      {episode.tomorrow?.teaser ? (
+        <Text style={[para, { fontSize: fs - 2, lineHeight: Math.round((fs - 2) * 1.55), color: colors.body, textAlign: 'center' }]}>
+          {episode.tomorrow.teaser}
+        </Text>
+      ) : null}
     </View>
-  );
+  ) : null;
+
+  const panel = panelOpen ? <ReadingPanel onClose={() => setPanelOpen(false)} /> : null;
 
   if (wide) {
     return (
       <View style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
         <View style={{ flex: 1, minWidth: 0 }}>
           {header}
+          {panel}
           {titleBlock}
           {picture ? <View style={{ marginTop: 22 }}>{picture}</View> : null}
           {story}
-          {reflect}
+          {keyPoints}
           {done}
+          {upNext}
         </View>
         <View style={{ width: 340, gap: 18, paddingTop: 4 }}>
           {verse}
-          {thought}
           <StreakCard />
         </View>
       </View>
@@ -173,13 +198,130 @@ export function EpisodeView({ episode }: { episode: Episode }) {
   return (
     <View>
       {header}
+      {panel}
       {picture ? <View style={{ marginTop: 14 }}>{picture}</View> : null}
       {titleBlock}
       {story}
-      {verse}
-      <View style={{ marginTop: 16 }}>{thought}</View>
-      {reflect}
+      {keyPoints}
+      <View style={{ marginTop: 20 }}>{verse}</View>
       {done}
+      {upNext}
+    </View>
+  );
+}
+
+type ParaStyle = { fontFamily: string; fontSize: number; lineHeight: number; color: string };
+
+/** One piece of the story: a paragraph, heading, quote, "Did you know?" note, list or big word. */
+function StoryBlock({ block, para, fontBold, fontItalic, fs }: { block: Block; para: ParaStyle; fontBold: string; fontItalic: string; fs: number }) {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
+  if (typeof block === 'string') return <Text style={para}>{block}</Text>;
+  if ('h' in block) {
+    return (
+      <Text accessibilityRole="header" style={[styles.h2, { fontFamily: fontBold, fontSize: fs + 3 }]}>
+        {block.h}
+      </Text>
+    );
+  }
+  if ('quote' in block) {
+    const cite = [block.by, block.ref].filter(Boolean).join(' · ');
+    return (
+      <View style={styles.quote}>
+        <Svg width={28} height={20} viewBox="0 0 28 20" aria-hidden>
+          <Path d="M2 18 C2 9 6 3 12 2 M16 18 C16 9 20 3 26 2" fill="none" stroke={colors.thoughtLabel} strokeWidth={2.5} strokeLinecap="round" />
+        </Svg>
+        <Text style={[styles.quoteText, { fontFamily: fontItalic, fontSize: fs + 5, lineHeight: Math.round((fs + 5) * 1.35) }]}>
+          {block.quote}
+        </Text>
+        {cite ? <Text style={styles.quoteBy}>{cite}</Text> : null}
+      </View>
+    );
+  }
+  if ('note' in block) {
+    return (
+      <View style={styles.note}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <InfoIcon />
+          <Eyebrow>{block.title ?? 'Did you know?'}</Eyebrow>
+        </View>
+        <Text style={[para, { fontSize: fs - 1, lineHeight: Math.round((fs - 1) * 1.6) }]}>{block.note}</Text>
+      </View>
+    );
+  }
+  if ('list' in block) {
+    return (
+      <View style={styles.list}>
+        {block.list.map((item, i) => (
+          <View key={i} style={{ flexDirection: 'row', gap: 10 }}>
+            <Text style={[para, { color: colors.accent }]}>•</Text>
+            <Text style={[para, { flex: 1 }]}>{item}</Text>
+          </View>
+        ))}
+      </View>
+    );
+  }
+  if ('big' in block) {
+    return <Text style={[styles.big, { fontFamily: fontBold }]}>{block.big}</Text>;
+  }
+  return null;
+}
+
+/** Text size and story font, opened from the "Aa" button. Both are remembered. */
+function ReadingPanel({ onClose }: { onClose: () => void }) {
+  const colors = useColors();
+  const styles = useThemedStyles(makeStyles);
+  const { settings, setTextSize, setStoryFont } = useApp();
+  const current = settings.storyFont ?? 'A';
+  const size = settings.textSize;
+  return (
+    <View style={styles.panel}>
+      <Text style={styles.panelLabel}>Text size</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Smaller text"
+          disabled={size <= 0}
+          onPress={() => setTextSize(size - 1)}
+          style={[styles.sizeBtn, size <= 0 && { opacity: 0.4 }]}>
+          <Text style={[styles.sizeBtnText, { fontSize: 15 }]}>A−</Text>
+        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 6, flex: 1, justifyContent: 'center' }} accessibilityLabel={`Size ${size + 1} of ${textSizes.length}`}>
+          {textSizes.map((_, i) => (
+            <View key={i} style={[styles.sizeDot, i <= size && { backgroundColor: colors.primary }]} />
+          ))}
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Bigger text"
+          disabled={size >= textSizes.length - 1}
+          onPress={() => setTextSize(size + 1)}
+          style={[styles.sizeBtn, size >= textSizes.length - 1 && { opacity: 0.4 }]}>
+          <Text style={[styles.sizeBtnText, { fontSize: 20 }]}>A+</Text>
+        </Pressable>
+      </View>
+      <Text style={[styles.panelLabel, { marginTop: 16 }]}>Font</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup">
+        {(Object.keys(storyFonts) as StoryFontId[]).map((id) => {
+          const f = storyFonts[id];
+          const on = id === current;
+          return (
+            <Pressable
+              key={id}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: on }}
+              accessibilityLabel={`${f.name}${id === 'A' ? ', the default' : ''}`}
+              onPress={() => setStoryFont(id)}
+              style={[styles.fontChip, on && styles.fontChipOn]}>
+              <Text style={{ fontFamily: f.bold, fontSize: 20, color: colors.heading }}>Aa</Text>
+              <Text style={{ fontFamily: f.regular, fontSize: 13, color: colors.body }} numberOfLines={1}>
+                {f.name}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <Button label="Done" kind="quiet" onPress={onClose} style={{ marginTop: 8 }} />
     </View>
   );
 }
@@ -235,24 +377,32 @@ const makeStyles = (colors: Palette) =>
     justifyContent: 'center',
   },
   picture: { width: '100%', borderRadius: 20, overflow: 'hidden', backgroundColor: colors.picture },
-  title: { fontFamily: fonts.heading, fontSize: 38, lineHeight: 44, color: colors.heading },
-  titleWide: { fontSize: 60, lineHeight: 66 },
+  aaOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  title: { fontSize: 30, lineHeight: 37, color: colors.heading },
+  titleWide: { fontSize: 42, lineHeight: 50 },
   meta: { fontFamily: fonts.ui, fontSize: 14, color: colors.muted, marginTop: 6 },
-  story: { fontFamily: fonts.story, color: colors.story, marginBottom: 16 },
+  hook: { color: colors.primary, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 16 },
+  h2: { color: colors.heading, marginTop: 6, marginBottom: -6 },
+  quote: { borderRadius: 16, backgroundColor: colors.thought, paddingVertical: 24, paddingHorizontal: 22, alignItems: 'center', gap: 12, marginVertical: 4 },
+  quoteText: { color: colors.onThought, textAlign: 'center' },
+  quoteBy: { fontFamily: fonts.ui, fontSize: 13, color: colors.onThoughtMuted, textAlign: 'center' },
+  note: { borderRadius: 14, backgroundColor: colors.noteBg, borderWidth: 1, borderColor: colors.border, padding: 18, gap: 8 },
+  list: { borderRadius: 12, backgroundColor: colors.quoteBg, paddingVertical: 14, paddingHorizontal: 18, gap: 4 },
+  big: { fontSize: 44, lineHeight: 52, color: colors.primary, textAlign: 'center', paddingVertical: 4 },
+  points: { marginTop: 22, borderRadius: 14, backgroundColor: colors.quoteBg, padding: 20, gap: 8 },
+  pointNum: { fontFamily: fonts.uiBold, color: colors.label, fontSize: 15 },
+  upNext: { marginTop: 22, borderRadius: 16, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.borderSoft, padding: 20, gap: 6, alignItems: 'center' },
+  upNextTitle: { fontSize: 22, lineHeight: 28, color: colors.heading, textAlign: 'center' },
+  panel: { marginTop: 14, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 18 },
+  panelLabel: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.heading, marginBottom: 10 },
+  sizeBtn: { width: 52, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.borderStrong, alignItems: 'center', justifyContent: 'center' },
+  sizeBtnText: { fontFamily: fonts.uiBold, color: colors.heading },
+  sizeDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.track },
+  fontChip: { flexGrow: 1, flexBasis: 130, minHeight: 64, borderRadius: 14, borderWidth: 1, borderColor: colors.borderStrong, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 10, gap: 2 },
+  fontChipOn: { borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.selectedBg },
   verse: { borderRadius: 20, backgroundColor: colors.verseBg, padding: 22, marginTop: 8 },
   sanskrit: { fontFamily: fonts.verse, fontSize: 19, lineHeight: 34, color: colors.heading, marginTop: 14 },
   translit: { fontFamily: fonts.storyItalic, fontSize: 15, lineHeight: 24, color: colors.body, marginTop: 10 },
-  meaning: { fontFamily: fonts.story, color: colors.heading, marginTop: 6 },
-  thought: { borderRadius: 20, backgroundColor: colors.thought, padding: 24, alignItems: 'center' },
-  thoughtText: {
-    fontFamily: fonts.heading,
-    fontSize: 28,
-    lineHeight: 34,
-    color: colors.onThought,
-    textAlign: 'center',
-    marginTop: 10,
-  },
-  reflect: { fontFamily: fonts.story, color: colors.story, marginTop: 6 },
   readNote: {
     flexDirection: 'row',
     alignItems: 'center',

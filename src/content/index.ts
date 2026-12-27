@@ -8,11 +8,28 @@ export type Episode = {
   title: string;
   /** One line used to brief the AI picture tool. Also used as the picture's alt text. */
   pictureIdea: string;
+  /** Plain paragraphs. Used for the reading time, and shown when there is no body yet. */
   story: string[];
   verse: { ref: string; sanskrit: string; transliteration: string; meaning: string };
-  thought: string;
-  reflect: string;
+  /** Kept in the file but no longer shown (Sathish, 27 Dec 2026). */
+  thought?: string;
+  reflect?: string;
+  /** The new story layout (all optional, so older episodes still show). */
+  subtitle?: string;
+  hook?: string;
+  body?: Block[];
+  keyPoints?: string[];
+  tomorrow?: { title: string; teaser: string } | null;
 };
+
+/** One piece of the story body. */
+export type Block =
+  | string // a paragraph
+  | { h: string } // a small heading
+  | { quote: string; by?: string; ref?: string } // a pull quote card
+  | { note: string; title?: string } // a "Did you know?" box
+  | { list: string[] } // a shaded bullet list
+  | { big: string }; // one big centred word, like "Rama."
 
 export const episodes: Episode[] = balaKanda as Episode[];
 

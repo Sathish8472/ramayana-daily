@@ -116,7 +116,7 @@ export default function SignIn() {
 
 const makeStyles = (colors: Palette) =>
   StyleSheet.create({
-  h1: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 42, color: colors.heading },
+  h1: { fontFamily: fonts.heading, fontSize: 30, lineHeight: 38, color: colors.heading },
   lead: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body },
   label: { fontFamily: fonts.uiBold, fontSize: 14, color: colors.heading },
   input: {

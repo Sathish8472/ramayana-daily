@@ -89,18 +89,33 @@ export function useThemedStyles<T>(make: (c: Palette) => T): T {
 // Font family names, as loaded in src/app/_layout.tsx.
 // Android ignores fontWeight for custom fonts, so each weight is its own family.
 export const fonts = {
-  heading: 'CormorantGaramond_600SemiBold',
-  headingBold: 'CormorantGaramond_700Bold',
-  story: 'Literata_400Regular',
-  storyItalic: 'Literata_400Regular_Italic',
+  heading: 'NotoSerif_700Bold',
+  headingBold: 'NotoSerif_700Bold',
+  story: 'NotoSerif_400Regular',
+  storyItalic: 'NotoSerif_400Regular_Italic',
   ui: 'Inter_400Regular',
   uiMedium: 'Inter_500Medium',
   uiBold: 'Inter_600SemiBold',
   verse: 'NotoSerifDevanagari_500Medium',
 } as const;
 
+// The story fonts a reader can pick (the "Aa" button). A is the default. Each is used for
+// the story title, headings and text alike.
+export const storyFonts = {
+  A: { name: 'Noto Serif', regular: 'NotoSerif_400Regular', italic: 'NotoSerif_400Regular_Italic', bold: 'NotoSerif_700Bold' },
+  B: { name: 'Merriweather', regular: 'Merriweather_400Regular', italic: 'Merriweather_400Regular_Italic', bold: 'Merriweather_700Bold' },
+  C: { name: 'Lora', regular: 'Lora_400Regular', italic: 'Lora_400Regular_Italic', bold: 'Lora_700Bold' },
+  D: {
+    name: 'Atkinson Hyperlegible',
+    regular: 'AtkinsonHyperlegibleNext_400Regular',
+    italic: 'AtkinsonHyperlegibleNext_400Regular_Italic',
+    bold: 'AtkinsonHyperlegibleNext_700Bold',
+  },
+} as const;
+export type StoryFontId = keyof typeof storyFonts;
+
 // Story text sizes for the "Aa" button. Larger sizes help older readers.
-export const textSizes = [17, 19, 21, 23] as const;
+export const textSizes = [18, 20, 22, 24] as const;
 
 // Wider than this, the website shows the two-column layout and a top menu.
 export const WIDE_BREAKPOINT = 900;

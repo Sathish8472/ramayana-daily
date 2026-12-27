@@ -87,6 +87,17 @@ export function SunIcon({ size = 20, color: colorProp }: P) {
   );
 }
 
+export function InfoIcon({ size = 18, color: colorProp }: P) {
+  const colors = useColors();
+  const color = colorProp ?? colors.label;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round">
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M12 11v6M12 7.5v.5" />
+    </Svg>
+  );
+}
+
 export function LockIcon({ size = 14, color: colorProp }: P) {
   const colors = useColors();
   const color = colorProp ?? colors.muted;
