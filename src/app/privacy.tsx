@@ -1,41 +1,95 @@
-import { Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 
 import { Head } from '@/components/Head';
 import { Shell } from '@/components/Shell';
 import { colors, fonts } from '@/theme';
 
-// Google Play asks for a privacy policy link. This page is a plain starting point: review it before launch.
-const sections: [string, string][] = [
+// Keep this in step with site/privacy.html, the public page linked from Google Play.
+const EMAIL = 'shanox.business@gmail.com';
+
+const sections: [string, string[]][] = [
+  ['Who we are', [`Ramayana Daily is made by Shanox, the developer named on Google Play. You can reach us at ${EMAIL}.`]],
   [
-    'What we keep',
-    'Which days you have read and when, so we can show your journey and streak. Your text size and reminder time stay on your device.',
+    'What stays on your device',
+    [
+      'You can read without an account. Your progress, streak, text size and reminder settings are saved only on your phone. Daily reminders are set on your phone itself, so no reminder information is sent to us.',
+    ],
   ],
   [
-    'If you make an account',
-    'Your email address, used only to sign you in and to save your progress so you can read on other devices. We never sell it or send marketing without asking.',
+    'What we keep if you make an account',
+    [
+      'Making an account is optional. It lets you keep your progress on more than one device. If you sign in, we keep your email address (used only to send your sign-in code and to identify your account), an account ID that our system creates, and which days you have read and the date you read each one.',
+      'We don’t ask for your name, phone number, location, contacts or photos.',
+    ],
   ],
   [
-    'Subscriptions',
-    'Payments are handled by Google Play. We use RevenueCat to check whether your subscription is active. We never see your card details.',
+    'Payments',
+    [
+      'There are no payments in the app at the moment. If we add a subscription later, it will be paid through Google Play, and we will update this policy before it starts.',
+    ],
   ],
-  ['Reminders', 'Daily reminders are set on your phone itself. No reminder data leaves your device.'],
-  ['Deleting your data', 'Email us at [CONTACT EMAIL] and we will delete your account and progress.'],
+  ['What we don’t do', ['No adverts. No payments or purchases. No analytics or tracking tools. We never sell or share your information for marketing.']],
+  [
+    'Services that handle data for us',
+    [
+      'Supabase stores accounts and reading progress, on servers in Europe. Google sends the sign-in code email. They use your information only to provide these services to us.',
+    ],
+  ],
+  [
+    'How long we keep it',
+    [
+      'We keep your account information for as long as your account exists. When you delete your account, your email address, account ID and reading history are deleted within 30 days.',
+    ],
+  ],
+  [
+    'Deleting your account and data',
+    [
+      'In the app, open Journey and tap Delete my account at the bottom; your account is deleted straight away. Or email us from the address you sign in with, with the subject “Delete my Ramayana Daily account”, and we will delete it within 30 days. The days you have read stay saved on your phone until you remove the app.',
+    ],
+  ],
+  [
+    'Your rights',
+    [`You can ask to see, correct or delete the information we hold about you at any time. Email ${EMAIL} and we will reply within 30 days.`],
+  ],
+  ['Children', ['Ramayana Daily is made for adults. It is not aimed at children under 13, and we don’t knowingly collect information from them.']],
+  ['Changes', ['If we change this policy, we will update this page and the date at the top.']],
 ];
 
 export default function Privacy() {
   return (
     <Shell>
-      <Head title="Privacy · Ramayana Daily" />
+      <Head title="Privacy policy · Ramayana Daily" description="How Ramayana Daily uses and protects your information." />
       <View style={{ maxWidth: 680, gap: 18 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 36, color: colors.ink }}>
-          Privacy
+        <View style={{ gap: 4 }}>
+          <Text accessibilityRole="header" style={{ fontFamily: fonts.heading, fontSize: 36, color: colors.ink }}>
+            Privacy policy
+          </Text>
+          <Text style={{ fontFamily: fonts.ui, fontSize: 13, color: colors.muted }}>
+            Ramayana Daily, made by Shanox. Last updated 24 December 2026.
+          </Text>
+        </View>
+        <Text style={{ fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body }}>
+          Ramayana Daily brings you one short part of Valmiki’s Ramayana each day. This page explains what information
+          the app uses, why, and how you can delete it. We keep it to the minimum the app needs.
         </Text>
-        {sections.map(([h, body]) => (
-          <View key={h} style={{ gap: 4 }}>
-            <Text style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>{h}</Text>
-            <Text style={{ fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body }}>{body}</Text>
+        {sections.map(([h, paras]) => (
+          <View key={h} style={{ gap: 6 }}>
+            <Text accessibilityRole="header" style={{ fontFamily: fonts.uiBold, fontSize: 16, color: colors.ink }}>
+              {h}
+            </Text>
+            {paras.map((p) => (
+              <Text key={p} style={{ fontFamily: fonts.ui, fontSize: 15, lineHeight: 23, color: colors.body }}>
+                {p}
+              </Text>
+            ))}
           </View>
         ))}
+        <Text
+          accessibilityRole="link"
+          onPress={() => Linking.openURL(`mailto:${EMAIL}`)}
+          style={{ fontFamily: fonts.uiBold, fontSize: 15, color: colors.saffron, paddingVertical: 10 }}>
+          Email {EMAIL}
+        </Text>
       </View>
     </Shell>
   );
