@@ -54,23 +54,18 @@ export function EpisodeView({ episode }: { episode: Episode }) {
     </View>
   );
 
-  const picture = (
+  // Pictures come in V2. A day without one simply has no picture block, so nothing looks unfinished.
+  const pictureSource = pictures[episode.day];
+  const picture = pictureSource ? (
     <View style={[styles.picture, { aspectRatio: wide ? 2 : 1.6 }]}>
-      {pictures[episode.day] ? (
-        <Image
-          source={pictures[episode.day]}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          accessibilityLabel={episode.pictureIdea}
-        />
-      ) : (
-        <View style={styles.picturePlaceholder} accessible accessibilityLabel={episode.pictureIdea}>
-          <Text style={styles.placeholderTitle}>{episode.title}</Text>
-          <Text style={styles.placeholderSub}>Picture coming soon</Text>
-        </View>
-      )}
+      <Image
+        source={pictureSource}
+        style={StyleSheet.absoluteFill}
+        contentFit="cover"
+        accessibilityLabel={episode.pictureIdea}
+      />
     </View>
-  );
+  ) : null;
 
   const story = (
     <View style={{ marginTop: 22, maxWidth: 680 }}>
@@ -146,7 +141,7 @@ export function EpisodeView({ episode }: { episode: Episode }) {
         <View style={{ flex: 1, minWidth: 0 }}>
           {header}
           {titleBlock}
-          <View style={{ marginTop: 22 }}>{picture}</View>
+          {picture ? <View style={{ marginTop: 22 }}>{picture}</View> : null}
           {story}
           {reflect}
           {done}
@@ -163,7 +158,7 @@ export function EpisodeView({ episode }: { episode: Episode }) {
   return (
     <View>
       {header}
-      <View style={{ marginTop: 14 }}>{picture}</View>
+      {picture ? <View style={{ marginTop: 14 }}>{picture}</View> : null}
       {titleBlock}
       {story}
       {verse}
@@ -223,9 +218,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   picture: { width: '100%', borderRadius: 20, overflow: 'hidden', backgroundColor: colors.picture },
-  picturePlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20, gap: 6 },
-  placeholderTitle: { fontFamily: fonts.heading, fontSize: 26, color: colors.body, textAlign: 'center' },
-  placeholderSub: { fontFamily: fonts.ui, fontSize: 13, color: colors.muted },
   title: { fontFamily: fonts.heading, fontSize: 38, lineHeight: 44, color: colors.ink },
   titleWide: { fontSize: 60, lineHeight: 66 },
   meta: { fontFamily: fonts.ui, fontSize: 14, color: colors.muted, marginTop: 6 },

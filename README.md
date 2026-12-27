@@ -11,7 +11,7 @@ One small part of Valmiki’s Ramayana, every day. One codebase makes both the A
 | Screen | What it does |
 | --- | --- |
 | Welcome | Two or three short steps, then picks a reminder time (phone only). |
-| Today | The day’s picture, story, verse with meaning, thought for today and a Reflect question. “Aa” changes the text size. “I’ve read today’s part” marks the day. |
+| Today | The day’s story (and picture, from V2), verse with meaning, thought for today and a Reflect question. “Aa” changes the text size. “I’ve read today’s part” marks the day. |
 | Journey | Streak (with one free rest day a week), the 21 days, and the seven Kandas. Also sign out, delete account and the privacy link. |
 | Reminder | Daily reminder time and days (phone only). |
 | Subscription | Yearly or monthly through Google Play. Opens after Day 21. |
@@ -35,12 +35,14 @@ Set `EXPO_PUBLIC_UNLOCK_ALL=true` in `.env` to open all 21 days at once while re
 
 Subscriptions need a real build of the app (not Expo Go): `npx eas-cli@latest build --profile development --platform android`.
 
-## Add the AI pictures
+## Add the AI pictures (V2)
 
 1. Save each picture as `assets/pictures/day-01.jpg`, `day-02.jpg`, and so on. Wide pictures work best (about 1600 × 900).
 2. Add a line for each in `src/content/pictures.ts`, for example `1: require('../../assets/pictures/day-01.jpg'),`
 
 The “picture idea” for each day is in `src/content/bala-kanda.json`.
+
+Until a day has a picture, the Today screen shows no picture block at all.
 
 ## Switch on accounts (Supabase)
 
@@ -79,5 +81,5 @@ npm test
 ## Not in this first version
 
 - Audio of the stories (the design has a player; it will come once recordings exist).
-- Pictures (slots are ready, see above).
+- Pictures (V2). Days with no picture show none; add them as described above.
 - The RevenueCat → Supabase webhook that opens paid days on the website for app subscribers.
