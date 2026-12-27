@@ -4,11 +4,13 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "The question",
+    "title": "The Question That Began It All",
+    "subtitle": "A sage asks if a truly good person exists",
     "pictureIdea": "A quiet hermitage by a river at sunrise. The sage Valmiki sits on a mat, looking up at the sage Narada, who holds a veena.",
+    "hook": "Some questions stay with us for years. Valmiki had one like that.",
     "story": [
       "Some questions stay with us for years. Valmiki had one like that.",
-      "He was a sage who lived in a quiet forest by the river Tamasa. He prayed at dawn. He studied through the day. He sat in silence at night. His life was peaceful. But deep inside, one question would not leave him alone.",
+      "Valmiki was a sage who lived in a quiet forest by the river Tamasa. He prayed at dawn. He studied through the day. He sat in silence at night. His life was peaceful. But deep inside, one question would not leave him alone.",
       "One morning, the birds went quiet. Someone was coming down the forest path. It was Narada, the wandering sage of the gods, with his veena on his shoulder and God’s name on his lips.",
       "Valmiki ran to meet him. He washed Narada’s feet, gave him fruit and water, and sat him in the best seat. Then he could wait no longer.",
       "“Narada, you travel through every world,” he said. “Tell me. Is there anyone alive today who is truly good in every way? Someone strong, yet gentle? Someone who always does what is right, never forgets a kindness, and never breaks a promise? Someone with no anger and no jealousy, who wishes well to every living thing? Does such a person really exist?”",
@@ -22,11 +24,61 @@
       "Rama.",
       "Tomorrow, something will happen by the river that makes the great sage cry. And from his tears, the first poem in the world will be born."
     ],
+    "body": [
+      {
+        "h": "A sage in the forest"
+      },
+      "Valmiki was a sage who lived in a quiet forest by the river Tamasa. He prayed at dawn. He studied through the day. He sat in silence at night. His life was peaceful. But deep inside, one question would not leave him alone.",
+      "One morning, the birds went quiet. Someone was coming down the forest path. It was Narada, the wandering sage of the gods, with his veena on his shoulder and God’s name on his lips. Valmiki ran to meet him. He washed Narada’s feet, gave him fruit and water, and sat him in the best seat. Then he could wait no longer.",
+      {
+        "h": "The question"
+      },
+      "“Narada, you travel through every world. Tell me. Is there anyone alive today who is truly good in every way?”",
+      {
+        "list": [
+          "Strong, yet gentle",
+          "Always does what is right",
+          "Never forgets a kindness",
+          "Never breaks a promise",
+          "Free of anger and jealousy"
+        ]
+      },
+      "“Does such a person really exist?”",
+      {
+        "quote": "Deep as the ocean, steady as the Himalayas.",
+        "by": "Narada, describing Rama",
+        "ref": "Bala Kanda 1.1.17"
+      },
+      {
+        "h": "The answer"
+      },
+      "Narada was silent for a moment. Then his face lit up like the morning sun. “What you ask for is very rare. Even the gods do not have all these qualities. But yes, Valmiki. There is such a man. He was born in the family of Ikshvaku. People call him Rama.”",
+      "And as Narada spoke, it felt as if Rama was standing right there with them. Deep as the ocean. Steady as the Himalayas. Patient as the earth. Gentle as moonlight. A prince who gave up a kingdom to keep his father’s word. A husband who crossed the sea to bring his wife home. A friend so loving that even a monkey of the forest gave him his whole heart.",
+      "In a few short verses, Narada told the whole story. The exile to the forest. The loss of Sita. The friendship of Hanuman. The bridge across the ocean. The fall of Ravana. The return home.",
+      {
+        "note": "Narada tells the whole Ramayana in the first chapter, in about 100 verses. It is called the Sankshepa Ramayana, “the Ramayana in short”, and many people still recite it as a prayer."
+      },
+      "Then Narada blessed Valmiki, and he was gone, like a breeze through the trees. Valmiki sat alone for a long time. His question had an answer now. But his heart was not calm. It was full. Full of a man he had never met, and could not stop thinking about.",
+      "He did not know it yet, but that morning would change his life. And it would give the world one of its greatest stories.",
+      "It all began with one name.",
+      {
+        "big": "Rama."
+      }
+    ],
+    "keyPoints": [
+      "The Ramayana begins with a question: can one person be good in every way?",
+      "Narada answers with one name: Rama.",
+      "Rama is strong and gentle at once, deep as the ocean and steady as the mountains."
+    ],
     "verse": {
       "ref": "1.1.2",
       "sanskrit": "को न्वस्मिन् साम्प्रतं लोके गुणवान् कश्च वीर्यवान् ।\nधर्मज्ञश्च कृतज्ञश्च सत्यवाक्यो दृढव्रतः ॥",
       "transliteration": "ko nvasmin sāmprataṃ loke guṇavān kaśca vīryavān ।\ndharmajñaśca kṛtajñaśca satyavākyo dṛḍhavrataḥ ॥",
       "meaning": "Who in this world today is truly good and also brave? Who knows what is right, is grateful, always speaks the truth and keeps his promises?"
+    },
+    "tomorrow": {
+      "title": "A Bird’s Cry, a Poet’s Birth",
+      "teaser": "Something will happen by the river that makes the great sage cry. And from his tears, the first poem in the world will be born."
     },
     "thought": "A good question can start a great journey.",
     "reflect": "Which one good quality from Valmiki’s list would you most like to grow in yourself?"
@@ -36,8 +88,10 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "The first verse",
+    "title": "A Bird’s Cry, a Poet’s Birth",
+    "subtitle": "Valmiki sees a bird shot down, and a poem is born from his sorrow",
     "pictureIdea": "Two cranes by a river in a forest. One falls, struck by an arrow. Valmiki, shocked, raises his hand.",
+    "hook": "The first poem in the world was not born from joy. It was born from a broken heart.",
     "story": [
       "The first poem in the world was not born from joy. It was born from a broken heart.",
       "After Narada left, Valmiki walked down to the river with his student Bharadvaja. The water was so clear he could see every pebble at the bottom. “Look,” he said softly. “As clear as the heart of a good person.”",
@@ -55,11 +109,52 @@
       "Think about it. The greatest story of love and goodness ever told began because one man could not bear to see a small bird cry. A kind heart was the seed. Everything else grew from it.",
       "Tomorrow, Valmiki’s story begins. We will walk into a golden city where a great king is hiding a secret sorrow."
     ],
+    "body": [
+      {
+        "h": "By the river"
+      },
+      "After Narada left, Valmiki walked down to the river with his student Bharadvaja. The water was so clear he could see every pebble at the bottom. “Look,” he said softly. “As clear as the heart of a good person.”",
+      "On a branch nearby sat two krauncha birds, a loving pair. They sang to each other. Their wings touched. They were lost in their happiness. Valmiki stopped to watch them, and he smiled.",
+      {
+        "h": "An arrow"
+      },
+      "Then a sharp sound cut the air. An arrow.",
+      "The male bird fell from the branch. Blood spread over his white feathers. He lay still on the sand. His partner flew up, crying, circling over him again and again. Her cries were full of pain.",
+      "Something broke inside Valmiki. This calm sage, who had spent years in prayer, was suddenly flooded with sorrow. Words burst out of him before he could stop them:",
+      "“Hunter, may you never find peace, for you have killed one of this loving pair while they were lost in love.”",
+      "Then he stood very still. Those words had come out in a perfect rhythm, four even lines, like music. “What did I just say?” he whispered. “It came from shoka, from sorrow. Let it be called a shloka.”",
+      {
+        "note": "The verse Valmiki spoke has four lines of eight syllables each. This metre, called anushtubh, is the one used for most of the Ramayana."
+      },
+      {
+        "h": "A visit from Brahma"
+      },
+      "Back in his hermitage, he could not stop thinking about it. Then the room filled with golden light. Brahma, the creator of the world, stood before him.",
+      "Valmiki bowed, trembling. But Brahma smiled kindly.",
+      "“Do not be troubled, Valmiki. Those words came to you because I wished it. Now use this kind of verse to tell the story of Rama. You will see everything that happened, as clearly as if it were in front of you. Nothing you write will be false. And as long as mountains stand and rivers flow, people will tell your story.”",
+      {
+        "quote": "As long as mountains stand and rivers flow on the earth, the story of Rama will be told in the worlds.",
+        "by": "Brahma, to Valmiki",
+        "ref": "Bala Kanda, sarga 2"
+      },
+      "So Valmiki closed his eyes. And the whole life of Rama opened up before him like a dream. Every word spoken. Every tear. Every brave deed. He began to write, and he did not stop until he had written twenty-four thousand verses.",
+      "That is why Valmiki is called the Adi Kavi, the first poet.",
+      "Think about it. The greatest story of love and goodness ever told began because one man could not bear to see a small bird cry. A kind heart was the seed. Everything else grew from it."
+    ],
+    "keyPoints": [
+      "The first poem was born from Valmiki’s sorrow for a crying bird.",
+      "Brahma asked him to tell Rama’s story in this new kind of verse.",
+      "A kind heart was the seed of the whole Ramayana."
+    ],
     "verse": {
       "ref": "1.2.15",
       "sanskrit": "मा निषाद प्रतिष्ठां त्वमगमः शाश्वतीः समाः । यत्क्रौञ्चमिथुनादेकमवधीः काममोहितम् ॥",
       "transliteration": "mā niṣāda pratiṣṭhāṃ tvam agamaḥ śāśvatīḥ samāḥ ।\nyat krauñcamithunād ekam avadhīḥ kāmamohitam ॥",
       "meaning": "O hunter, may you never find peace for endless years, because you killed one of this pair of cranes while they were lost in love."
+    },
+    "tomorrow": {
+      "title": "The City No One Could Conquer",
+      "teaser": "Valmiki’s story begins in a golden city, where a great king hides a secret sorrow."
     },
     "thought": "Feeling another’s pain is the beginning of wisdom.",
     "reflect": "When did someone else’s sadness last move you to act or speak?"
@@ -69,8 +164,10 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "The city of Ayodhya",
+    "title": "The City No One Could Conquer",
+    "subtitle": "A golden city by the Sarayu, and a king with a secret sorrow",
     "pictureIdea": "A golden city on a river, with tall gates, gardens and flags. King Dasharatha on his throne with ministers around him.",
+    "hook": "Imagine a city where nobody lies, nobody goes hungry, and nobody locks their door in fear. Valmiki says such a city once stood by the river Sarayu. It was called Ayodhya.",
     "story": [
       "Imagine a city where nobody lies, nobody goes hungry, and nobody locks their door in fear. Valmiki says such a city once stood by the river Sarayu. It was called Ayodhya.",
       "Picture it at sunrise. Golden light falls on wide, clean roads, sprinkled with water and flowers. Mango trees and lotus ponds sit between tall white houses. Flags wave from towers as high as mountains. Strong walls and a deep moat keep everyone safe. The name Ayodhya means “the city no one can conquer.” People said it was built by Manu himself, the very first king.",
@@ -84,11 +181,48 @@
       "Night after night, he prayed for it.",
       "Tomorrow, we will learn what it was, and see how a young sage from the forest gives the old king a new hope."
     ],
+    "body": [
+      {
+        "h": "A city of gold"
+      },
+      "Picture it at sunrise. Golden light falls on wide, clean roads, sprinkled with water and flowers. Mango trees and lotus ponds sit between tall white houses. Flags wave from towers as high as mountains. Strong walls and a deep moat keep everyone safe. The name Ayodhya means “the city no one can conquer.” People said it was built by Manu himself, the very first king.",
+      "But the real beauty of Ayodhya was its people. Nobody there was greedy or cruel or dishonest. Nobody was poor. Teachers taught, farmers farmed, and traders were honest. Every home had food and laughter. People respected their elders and kept their word. Not because they had to. Because that was who they were.",
+      {
+        "quote": "No one there was greedy, mean or cruel.",
+        "by": "Valmiki, describing the people of Ayodhya",
+        "ref": "Bala Kanda, sarga 6"
+      },
+      {
+        "h": "The king and his ministers"
+      },
+      "At the heart of this city lived King Dasharatha. His name means “one whose chariot goes in all ten directions.” He was so brave that even Indra, king of the gods, had once asked for his help in battle. But with his own people, he was gentle. He loved them like a father loves his children.",
+      "Around him were eight wise ministers. One of them, Sumantra, was his charioteer and his closest friend. They were honest through and through. They never squeezed the poor for money, and they would punish even their own sons if they did wrong. The great sages Vasishtha and Vamadeva guided them all.",
+      "With such a king, Ayodhya shone like the moon among the stars. Other kings respected Dasharatha, not out of fear, but out of love.",
+      {
+        "note": "Ayodhya is still a city today, on the banks of the Sarayu river in Uttar Pradesh."
+      },
+      {
+        "h": "A secret sorrow"
+      },
+      "And yet.",
+      "Late at night, when the palace was dark and quiet, the great king would sit alone by the window. He would look out at the sleeping city, and his eyes would fill with tears.",
+      "He had won every battle. He had the love of every person in his kingdom. But there was one thing he did not have. One thing no army could win and no gold could buy.",
+      "Night after night, he prayed for it."
+    ],
+    "keyPoints": [
+      "Ayodhya was rich, safe and happy because its people were good.",
+      "King Dasharatha was brave in battle and gentle with his people.",
+      "Yet the great king cried alone at night for the one thing he lacked."
+    ],
     "verse": {
       "ref": "1.5.6",
       "sanskrit": "अयोध्या नाम नगरी तत्रासील्लोकविश्रुता ।\nमनुना मानवेन्द्रेण या पुरी निर्मिता स्वयम् ॥",
       "transliteration": "ayodhyā nāma nagarī tatrāsīl lokaviśrutā ।\nmanunā mānavendreṇa yā purī nirmitā svayam ॥",
       "meaning": "There stood a city named Ayodhya, famous in all the worlds, built by Manu himself, the first king of humankind."
+    },
+    "tomorrow": {
+      "title": "A King Who Had Everything But One",
+      "teaser": "We learn the king’s secret wish, and how a young sage from the forest gives him new hope."
     },
     "thought": "A place becomes great when its people are good to one another.",
     "reflect": "What one thing could you do to make your home or street a little more like Ayodhya?"
@@ -98,11 +232,13 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "A king’s wish",
+    "title": "A King Who Had Everything But One",
+    "subtitle": "A lonely king, a sage from the forest, and a prayer for sons",
     "pictureIdea": "King Dasharatha in his palace at night, thoughtful, with Sumantra bowing beside him. Through the window, a young sage walks out of a forest.",
+    "hook": "Dasharatha was the most powerful king in the world. And he was lonely.",
     "story": [
-      "He was the most powerful king in the world. And he was lonely.",
-      "King Dasharatha had everything, except the one thing his heart wanted most. He had no child.",
+      "Dasharatha was the most powerful king in the world. And he was lonely.",
+      "He had everything, except the one thing his heart wanted most. He had no child.",
       "Year after year, his hair turned grey. The palace halls stayed quiet. There were no small footsteps, no laughter of children, no son to carry on the family name. Some nights, the sadness was more than he could carry.",
       "At last he made a decision. He called his ministers and priests. “I will perform the Ashvamedha, the great horse sacrifice,” he said. “Maybe the gods will hear me and bless me with a son.” Everyone in the court rose to support him.",
       "That evening, his old friend Sumantra came to him quietly. “Your Majesty, I remember something the elders once told me. Long ago, a sage foretold that a young holy man named Rishyasringa would help a king of your family to have sons.”",
@@ -116,11 +252,52 @@
       "For the first time in many years, hope lit up in Dasharatha’s heart like a lamp in the dark.",
       "But far above the clouds, something even greater was happening. Tomorrow, we will go up to heaven, where the gods are crying out for help."
     ],
+    "body": [
+      {
+        "h": "An empty palace"
+      },
+      "He had everything, except the one thing his heart wanted most. He had no child.",
+      "Year after year, his hair turned grey. The palace halls stayed quiet. There were no small footsteps, no laughter of children, no son to carry on the family name. Some nights, the sadness was more than he could carry.",
+      "At last he made a decision. He called his ministers and priests. “I will perform the Ashvamedha, the great horse sacrifice,” he said. “Maybe the gods will hear me and bless me with a son.” Everyone in the court rose to support him.",
+      {
+        "quote": "I long for a son. Why should I not perform the horse sacrifice?",
+        "by": "King Dasharatha",
+        "ref": "Bala Kanda, sarga 8"
+      },
+      {
+        "h": "A story from the elders"
+      },
+      "That evening, his old friend Sumantra came to him quietly. “Your Majesty, I remember something the elders once told me. Long ago, a sage foretold that a young holy man named Rishyasringa would help a king of your family to have sons.”",
+      "Dasharatha leaned forward. “Tell me everything.”",
+      "Sumantra told him a wonderful story. Rishyasringa had grown up deep in the forest with only his father for company. He had never seen a city. Yet his goodness was so pure that when he came to the land of Anga, which had suffered years without rain, the clouds opened and the rain poured down. The king of Anga, Romapada, was so grateful that he gave Rishyasringa his daughter Shanta as his wife.",
+      "Dasharatha did not send a messenger. He went himself. The great king of Ayodhya travelled to Anga, embraced his old friend Romapada, and stayed as his guest. Then, with folded hands, he humbly asked the young sage to come to Ayodhya. Rishyasringa and Shanta agreed.",
+      {
+        "note": "In Valmiki, Shanta is the daughter of King Romapada. Some later tellings say she was Dasharatha’s own daughter, given to Romapada to raise."
+      },
+      "Ayodhya welcomed them like a festival. Flags waved, conch shells sounded, and flowers rained down on the road.",
+      {
+        "h": "The great sacrifice"
+      },
+      "After a whole year of preparation, the great sacrifice was held on the bank of the Sarayu. Every prayer was said perfectly. Kings came from every land. Thousands of people were fed. The king gave gifts so freely that the priests finally raised their hands and said, “Enough, Your Majesty. We are happy.”",
+      "When it was over, Rishyasringa turned to the king with shining eyes.",
+      "“Now I will do one more ritual for you. The Putrakameshti. The prayer for sons.”",
+      "For the first time in many years, hope lit up in Dasharatha’s heart like a lamp in the dark.",
+      "But far above the clouds, something even greater was happening."
+    ],
+    "keyPoints": [
+      "Dasharatha had everything except a child.",
+      "He went himself, humbly, to bring the sage Rishyasringa to Ayodhya.",
+      "After the great sacrifice, a special prayer for sons began."
+    ],
     "verse": {
       "ref": "1.8.1",
       "sanskrit": "तस्य त्वेवं प्रभावस्य धर्मज्ञस्य महात्मनः । सुतार्थं तप्यमानस्य नासीद्वंशकरः सुतः ॥",
       "transliteration": "tasya tvevaṃ prabhāvasya dharmajñasya mahātmanaḥ । sutārthaṃ tapyamānasya nāsīd vaṃśakaraḥ sutaḥ ॥",
       "meaning": "That great and powerful king knew what was right, yet he longed for a son, and he had no son to carry on his family line."
+    },
+    "tomorrow": {
+      "title": "Heaven Hears the Cry of the World",
+      "teaser": "We go up to heaven, where the gods are crying out for help."
     },
     "thought": "Even someone who has everything can still be waiting for something.",
     "reflect": "Is there something you are hoping for? What patient step could you take towards it today?"
@@ -130,8 +307,10 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "The gods ask for help",
+    "title": "Heaven Hears the Cry of the World",
+    "subtitle": "The gods beg for help against Ravana, and Vishnu agrees to be born as a man",
     "pictureIdea": "Gods gathered around Brahma in the sky. Vishnu arrives on Garuda, calm and shining, holding his conch and discus.",
+    "hook": "While a king prayed for a son on earth, the gods in heaven were praying for someone to save them.",
     "story": [
       "While a king prayed for a son on earth, the gods in heaven were praying for someone to save them.",
       "They came to Brahma, the creator, full of fear. “Lord, the demon king Ravana is destroying the worlds,” they said. “Because of the boon you gave him, none of us can stop him. He attacks holy men at their prayers. He insults the gods. Even the sun is afraid to shine too brightly over his city. The wind blows softly when he is near. Please, save us!”",
@@ -147,11 +326,51 @@
       "Meanwhile, Brahma told the gods, “Vishnu will need friends on earth. Create strong, brave monkeys and bears to stand by his side.” And so, in the forests and mountains, a great army of helpers was born, waiting for the day they would be needed.",
       "Heaven had heard the cry of the world. Tomorrow, its answer arrives, as a baby in his mother’s arms."
     ],
+    "body": [
+      {
+        "h": "Fear in heaven"
+      },
+      "They came to Brahma, the creator, full of fear. “Lord, the demon king Ravana is destroying the worlds,” they said. “Because of the boon you gave him, none of us can stop him. He attacks holy men at their prayers. He insults the gods. Even the sun is afraid to shine too brightly over his city. The wind blows softly when he is near. Please, save us!”",
+      "Brahma closed his eyes and remembered. Long ago, Ravana had prayed very hard. As his reward, he asked that no god, demon or heavenly being could ever kill him.",
+      "“But he was proud,” Brahma said slowly. “He did not think humans were worth mentioning. He thought they were too weak to matter. So only a human can stop him.”",
+      {
+        "h": "Vishnu arrives"
+      },
+      "Just then, the whole sky lit up. Riding on the great eagle Garuda, dressed in yellow silk, holding his conch and discus, Lord Vishnu arrived. The gods fell at his feet.",
+      "“Lord, you are our only hope. On earth, there is a good king named Dasharatha who is praying for sons. Please be born as his sons. Become a man, and destroy Ravana.”",
+      "Vishnu looked down at the suffering world with love. “Do not be afraid,” he said. “For your sake, I will be born as a man. I will destroy Ravana, and I will protect the earth.”",
+      {
+        "quote": "Do not be afraid. For your good, I will destroy Ravana.",
+        "by": "Lord Vishnu, to the gods",
+        "ref": "Bala Kanda, sarga 15"
+      },
+      "Think of it. The Lord of the whole universe chose to become a little child in Ayodhya.",
+      {
+        "h": "A gift from the fire"
+      },
+      "Down below, Rishyasringa poured the last offering into the sacred fire. Suddenly the flames leapt up high. Out of them rose a huge, shining figure, his voice deep like a drum. In his hands he held a golden pot with a silver lid.",
+      "“King Dasharatha, the gods have sent me. Take this payasam, made in heaven. Give it to your queens, and you will have sons.”",
+      "Dasharatha took the pot with shaking hands, as happy as a poor man who suddenly finds treasure. He gave half to his eldest queen, Kausalya. He gave a share to Sumitra, a share to Kaikeyi, and the last share again to Sumitra. Soon all three queens were expecting children, and they glowed with joy.",
+      "Meanwhile, Brahma told the gods, “Vishnu will need friends on earth. Create strong, brave monkeys and bears to stand by his side.” And so, in the forests and mountains, a great army of helpers was born, waiting for the day they would be needed.",
+      {
+        "note": "Valmiki says the great helpers of Rama were born from the gods. Hanuman was the son of the wind god Vayu, Sugriva the son of the sun god Surya, and Vali the son of Indra."
+      },
+      "Heaven had heard the cry of the world."
+    ],
+    "keyPoints": [
+      "Ravana’s boon protected him from gods and demons, but not from humans.",
+      "Vishnu chose to be born as a man to save the world.",
+      "A shining figure rose from the fire with heavenly payasam for the queens."
+    ],
     "verse": {
       "ref": "1.1.13",
       "sanskrit": "प्रजापतिसमः श्रीमान् धाता रिपुनिषूदनः । रक्षिता जीवलोकस्य धर्मस्य परिरक्षिता ॥",
       "transliteration": "prajāpatisamaḥ śrīmān dhātā ripuniṣūdanaḥ । rakṣitā jīvalokasya dharmasya parirakṣitā ॥",
       "meaning": "Narada describes Rama: like the creator himself, full of grace, a support of all, the destroyer of enemies, the protector of all living beings and the guardian of what is right."
+    },
+    "tomorrow": {
+      "title": "The Light Is Born",
+      "teaser": "Heaven’s answer arrives, as a baby in his mother’s arms."
     },
     "thought": "Pride hides our weak spots from us.",
     "reflect": "Ravana thought humans were too small to matter. Who might you be overlooking?"
@@ -161,8 +380,10 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "Four princes are born",
+    "title": "The Light Is Born",
+    "subtitle": "Rama and his three brothers are born, and Ayodhya celebrates",
     "pictureIdea": "Queen Kausalya holding baby Rama in a palace lit with lamps. Three other babies in cradles nearby, and people celebrating outside.",
+    "hook": "On a spring morning, under the luckiest stars in the sky, God opened his eyes as a newborn baby.",
     "story": [
       "On a spring morning, under the luckiest stars in the sky, God opened his eyes as a newborn baby.",
       "It was the month of Chaitra, on the ninth day of the bright moon. The planets stood in their best places in the sky. In the palace of Ayodhya, Queen Kausalya gave birth to a son. He had eyes like lotus petals, long arms and a face full of peace. Valmiki says Kausalya glowed with happiness, like the mother of the gods when her son was born.",
@@ -176,11 +397,48 @@
       "The long wait was over. The light of the world had come to Ayodhya.",
       "Tomorrow, we will see the beautiful love between Rama and his brother Lakshmana, and a visitor who arrives at the palace gate without warning."
     ],
+    "body": [
+      {
+        "h": "A spring morning"
+      },
+      "It was the month of Chaitra, on the ninth day of the bright moon. The planets stood in their best places in the sky. In the palace of Ayodhya, Queen Kausalya gave birth to a son. He had eyes like lotus petals, long arms and a face full of peace. Valmiki says Kausalya glowed with happiness, like the mother of the gods when her son was born.",
+      {
+        "note": "Rama Navami, the festival of Rama’s birth, is kept on this day every year: the ninth day of the bright half of the month of Chaitra."
+      },
+      "This was Rama.",
+      {
+        "quote": "Kausalya shone with her son of boundless glory, as Aditi shone with Indra, king of the gods.",
+        "by": "Valmiki",
+        "ref": "Bala Kanda, sarga 18"
+      },
+      "Soon after, Queen Kaikeyi gave birth to a son named Bharata, noble and good. Then Queen Sumitra had twin boys, Lakshmana and Shatrughna, brave and loving. In one happy season, the silent palace was filled with the cries of four little babies.",
+      {
+        "h": "A city celebrates"
+      },
+      "The news ran through Ayodhya like wildfire. People poured into the streets. Drums beat, and conch shells sounded. Dancers danced at every corner. Lamps were lit in every window. In heaven, the gods sang and flowers fell from the sky. King Dasharatha opened his treasury and gave to everyone: gold, cows, food and clothes. Not one person went home empty-handed that day.",
+      "On the eleventh day, the sage Vasishtha gave the babies their names. He named the eldest Rama, “the one who brings joy to every heart.” Kaikeyi’s son was Bharata. Sumitra’s twins were Lakshmana and Shatrughna.",
+      {
+        "h": "Growing up"
+      },
+      "The years flowed by like the river. The four princes grew tall and strong. They learned the holy books. They learned to shoot arrows, ride horses and drive chariots. They learned to be fair and to listen to their elders. All four of them were brave, wise and loved.",
+      "But Rama shone above them all. He was kind to the highest minister and the lowest servant. He spoke gently, even to people who spoke harshly to him. He was quick to learn, slow to anger, and always ready to help. The people loved him more than their own lives. And to his father, he was more precious than breath.",
+      "Sometimes, King Dasharatha stood on his balcony and watched his four sons ride together through the gardens. The tears he had once cried in loneliness were now tears of joy.",
+      "The long wait was over. The light of the world had come to Ayodhya."
+    ],
+    "keyPoints": [
+      "Rama was born to Kausalya on the ninth day of Chaitra.",
+      "Bharata, Lakshmana and Shatrughna were born soon after.",
+      "Rama grew up kind to everyone, and loved by everyone."
+    ],
     "verse": {
       "ref": "1.18.8",
       "sanskrit": "ततो यज्ञे समाप्ते तु ऋतूनां षट् समत्ययुः । ततश्च द्वादशे मासे चैत्रे नावमिके तिथौ ॥",
       "transliteration": "tato yajñe samāpte tu ṛtūnāṃ ṣaṭ samatyayuḥ । tataśca dvādaśe māse caitre nāvamike tithau ॥",
       "meaning": "After the sacrifice was over, six seasons passed. Then, in the twelfth month, Chaitra, on the ninth day of the moon, Rama was born."
+    },
+    "tomorrow": {
+      "title": "Brothers Like Breath",
+      "teaser": "The beautiful love between Rama and Lakshmana, and a visitor who arrives at the palace gate without warning."
     },
     "thought": "Joy grows when it is shared with everyone.",
     "reflect": "Rama was kind to everyone, whatever their position. Who could you treat with more kindness today?"
@@ -190,8 +448,10 @@
     "kanda": "Bala Kanda",
     "week": 1,
     "weekTitle": "How the story began",
-    "title": "Rama and Lakshmana",
+    "title": "Brothers Like Breath",
+    "subtitle": "Rama and Lakshmana share a bond deeper than words, until a visitor arrives",
     "pictureIdea": "Two young princes riding out together, Rama with a bow and Lakshmana close behind him. In the background, Bharata and Shatrughna walk side by side.",
+    "hook": "Some friendships are written in the stars before we are even born. The love between Rama and Lakshmana was one of them.",
     "story": [
       "Some friendships are written in the stars before we are even born. The love between Rama and Lakshmana was one of them.",
       "From the day he could walk, little Lakshmana followed Rama everywhere. When Rama laughed, Lakshmana laughed. When Rama was quiet, Lakshmana sat quietly beside him. Valmiki says Lakshmana was like Rama’s own life, walking around outside his body.",
@@ -206,11 +466,50 @@
       "Why had he come? What did he want?",
       "The happy, peaceful days of Rama’s childhood were about to end. Tomorrow, the sage will ask the king for something he never imagined giving away."
     ],
+    "body": [
+      {
+        "h": "Two hearts, one life"
+      },
+      "From the day he could walk, little Lakshmana followed Rama everywhere. When Rama laughed, Lakshmana laughed. When Rama was quiet, Lakshmana sat quietly beside him. Valmiki says Lakshmana was like Rama’s own life, walking around outside his body.",
+      "And Rama loved him just as much. He could not fall asleep unless Lakshmana was near. If someone gave him a sweet, he would not eat it until he had shared it with his brother. When Rama rode into the forest to hunt, Lakshmana rode close behind him, bow ready, eyes watching the trees, ready to protect him from any danger.",
+      {
+        "quote": "Lakshmana was like Rama’s second life, living outside his body.",
+        "by": "Valmiki",
+        "ref": "Bala Kanda, sarga 18"
+      },
+      "In the same way, Shatrughna gave his heart to Bharata. The two were always together.",
+      "There was no jealousy among the four brothers. No fighting for their father’s love. Each one was proud when the others did well. Watching them, King Dasharatha felt like the luckiest father in the world.",
+      {
+        "h": "A prince like no other"
+      },
+      "As Rama grew into a young man, everyone could see he was special. He could hit any target with his arrows. He could ride any horse. But it was his heart that won people over. He always thought before he spoke. He never said a harsh word, even when someone made him angry. If someone did him one small kindness, he remembered it forever. If someone hurt him a hundred times, he forgot it. In his free time, he sat with wise old people and learned from their lives.",
+      {
+        "h": "A knock at the gate"
+      },
+      "One day, when the princes were almost grown, King Dasharatha gathered his family and ministers. “It is time,” he said with a smile, “to think about weddings for my sons.”",
+      "At that very moment, the doors burst open. A guard ran in and fell to his knees, out of breath.",
+      "“Your Majesty! The sage Vishwamitra is at the gate!”",
+      "The whole hall went silent. Vishwamitra had once been a mighty king. Then, through years of hard prayer, he had become one of the most powerful sages in all the worlds. His blessing could lift a man to glory. His anger could shake the earth.",
+      {
+        "note": "Vishwamitra is honoured as the seer of the Gayatri mantra, one of the most sacred prayers of the Vedas."
+      },
+      "Why had he come? What did he want?",
+      "The happy, peaceful days of Rama’s childhood were about to end."
+    ],
+    "keyPoints": [
+      "Lakshmana followed Rama everywhere, and Rama could not be happy without him.",
+      "There was no jealousy among the four brothers.",
+      "Just as weddings were being planned, Vishwamitra arrived at the gate."
+    ],
     "verse": {
       "ref": "1.18.28",
       "sanskrit": "बाल्यात्प्रभृति सुस्निग्धो लक्ष्मणो लक्ष्मिवर्धनः । रामस्य लोकरामस्य भ्रातुर्ज्येष्ठस्य नित्यशः ॥",
       "transliteration": "bālyāt prabhṛti susnigdho lakṣmaṇo lakṣmivardhanaḥ । rāmasya lokarāmasya bhrāturjyeṣṭhasya nityaśaḥ ॥",
       "meaning": "From childhood, Lakshmana, who brought good fortune, was always deeply devoted to his elder brother Rama, who brought joy to the whole world."
+    },
+    "tomorrow": {
+      "title": "The Sage Who Asked for Rama",
+      "teaser": "The sage will ask the king for something he never imagined giving away."
     },
     "thought": "True closeness means sharing everything, even a small sweet.",
     "reflect": "Who is your Lakshmana, the person who always stands beside you? Have you thanked them lately?"
@@ -220,8 +519,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "The sage at the gate",
+    "title": "The Sage Who Asked for Rama",
+    "subtitle": "A great sage asks the king for the one thing he cannot bear to give",
     "pictureIdea": "The tall, fiery sage Vishwamitra entering the royal court. King Dasharatha rises from his throne with folded hands to greet him.",
+    "hook": "“Ask me for anything,” said the king. He had no idea what those words would cost him.",
     "story": [
       "“Ask me for anything,” said the king. He had no idea what those words would cost him.",
       "The moment he heard Vishwamitra’s name, Dasharatha jumped up from his throne. With Vasishtha beside him, he hurried to the gate and bowed low before the great sage. He washed his feet, led him to the seat of honour, and asked about his health and his prayers.",
@@ -238,11 +539,52 @@
       "It was the hardest moment of his life. But Valmiki wants us to notice something. A great sage had walked into the palace. He did not ask for gold. He did not ask for soldiers. He asked for Rama. Even the wisest man in the world knew where true strength lay.",
       "What would the king choose: his promise, or his son? Tomorrow, we will find out."
     ],
+    "body": [
+      {
+        "h": "A royal welcome"
+      },
+      "The moment he heard Vishwamitra’s name, Dasharatha jumped up from his throne. With Vasishtha beside him, he hurried to the gate and bowed low before the great sage. He washed his feet, led him to the seat of honour, and asked about his health and his prayers.",
+      "Then, full of joy, the king said, “Your visit is like rain on dry land. Like a son born to a father who had none. Tell me why you have come. Whatever you want, I will give it. Think of it as already done.”",
+      {
+        "quote": "Your coming is like nectar found, like rain on dry land, like a son born to a man who had none.",
+        "by": "King Dasharatha, to Vishwamitra",
+        "ref": "Bala Kanda, sarga 18"
+      },
+      "Vishwamitra’s eyes softened. “Those are the words of a true king. Now, keep them.”",
+      {
+        "h": "The sage’s request"
+      },
+      "Then he explained. “I have started a holy fire ceremony, a yajna. But every time it is almost finished, two demons, Maricha and Subahu, swoop down from the sky. They throw blood and flesh onto the sacred fire and ruin months of prayer in a moment. They serve Ravana.",
+      "“I could curse them,” he said. “But during this ceremony I have promised not to let anger rule me. So I need someone to protect it.”",
+      {
+        "note": "During a sacred ceremony, a sage keeps a vow not to be ruled by anger. That is why Vishwamitra could not simply curse the demons himself."
+      },
+      "He paused. The whole court held its breath.",
+      "“Give me your eldest son, Rama. Only for ten nights. He is young, but with my blessing he will defeat these demons and win great fame. No harm will come to him.”",
+      "Then Vishwamitra said something that few people understood:",
+      "“I know who Rama really is. He is a great soul, and his strength comes from truth. Vasishtha knows it too. If you care about doing what is right, and about your good name, send him with me.”",
+      {
+        "h": "The king’s heart breaks"
+      },
+      "The colour drained from Dasharatha’s face. His hands began to shake. He had promised anything. But Rama? The son he had waited his whole life for? The light of his old age? Sent into a dark forest to fight demons?",
+      "Every eye in the room turned to the king.",
+      "It was the hardest moment of his life. But Valmiki wants us to notice something. A great sage had walked into the palace. He did not ask for gold. He did not ask for soldiers. He asked for Rama. Even the wisest man in the world knew where true strength lay.",
+      "What would the king choose: his promise, or his son?"
+    ],
+    "keyPoints": [
+      "Dasharatha promised Vishwamitra anything he wanted.",
+      "The sage asked for Rama, to protect his ceremony from demons.",
+      "Even the wisest man knew that true strength lay in Rama."
+    ],
     "verse": {
       "ref": "1.19.14",
       "sanskrit": "अहं वेद्मि महात्मानं रामं सत्यपराक्रमम् ।\nवसिष्ठोऽपि महातेजा ये चेमे तपसि स्थिताः ॥",
       "transliteration": "ahaṃ vedmi mahātmānaṃ rāmaṃ satyaparākramam ।\nvasiṣṭho’pi mahātejā ye ceme tapasi sthitāḥ ॥",
       "meaning": "I know Rama, the great soul whose strength rests on truth. So does the radiant Vasishtha, and so do these sages devoted to prayer."
+    },
+    "tomorrow": {
+      "title": "A Father Lets Go",
+      "teaser": "Will the king keep his promise, or keep his son?"
     },
     "thought": "A promise is easy to make and hard to keep.",
     "reflect": "Have you ever promised something without thinking about what it might cost you?"
@@ -252,8 +594,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "A father lets go",
+    "title": "A Father Lets Go",
+    "subtitle": "Dasharatha must choose between his promise and his son",
     "pictureIdea": "Dasharatha, worried, holding Rama’s hands. Vasishtha stands beside him, calm and wise. Rama and Lakshmana bow to their parents before leaving.",
+    "hook": "A father’s love and a king’s promise stood face to face. Only one could win.",
     "story": [
       "A father’s love and a king’s promise stood face to face. Only one could win.",
       "For a long moment, Dasharatha could not speak. When his voice finally came, it was breaking.",
@@ -270,11 +614,51 @@
       "The gods knew what the worried father could not yet see. His sons were not walking into danger. They were walking into their destiny.",
       "Tomorrow, on a quiet riverbank, the sage will wake Rama with words that people still sing every single morning."
     ],
+    "body": [
+      {
+        "h": "A father’s fear"
+      },
+      "For a long moment, Dasharatha could not speak. When his voice finally came, it was breaking.",
+      "“My lotus-eyed Rama is not even sixteen. He has never seen a battle. How can he fight demons who use magic and tricks? Take me instead! I will come with my whole army and fight for you until my last breath. But please, do not take my child. I waited so long for him. I cannot live without him.”",
+      "When he heard the demons served Ravana, he grew even more afraid. “Even the gods are afraid of Ravana. What can a boy do?”",
+      {
+        "h": "The sage’s anger"
+      },
+      "Vishwamitra’s patience ran out. His eyes blazed like fire. “You promised, and now you break your word. Very well. I will leave. Stay here, happy with your sons and your broken promise.”",
+      "The ground shook. The sky grew dark. Even the gods were afraid of the sage’s anger.",
+      {
+        "h": "Wise words"
+      },
+      "Then the wise Vasishtha stepped forward. His voice was calm, like cool water on a burn.",
+      "“My king, your family has always kept its word. Do not throw that away now. And do not fear for Rama. Vishwamitra is no ordinary sage. He was once a great warrior king. He knows every heavenly weapon. He could destroy those demons by himself. He is asking for Rama because he wants to bless him. With Vishwamitra, Rama will be as safe as a treasure guarded by a ring of fire.”",
+      {
+        "note": "Vasishtha was the family priest and teacher of Rama’s family, the Ikshvaku kings, for many generations."
+      },
+      "Slowly, the storm in Dasharatha’s heart went quiet. Fear gave way to trust.",
+      {
+        "quote": "Guarded by Vishwamitra, Rama will be as safe as nectar ringed by fire.",
+        "by": "Vasishtha, to King Dasharatha",
+        "ref": "Bala Kanda, sarga 21"
+      },
+      "He called for Rama and Lakshmana. With trembling hands, he blessed them. Queen Kausalya whispered prayers over her son and kissed his forehead. The priests chanted for their safety. Then the king placed his two boys in the care of the sage.",
+      "Rama did not argue. He did not ask a single question. He simply bowed to his father, touched his mother’s feet, and turned to follow his teacher. And Lakshmana, as always, was one step behind him.",
+      "As they walked out of the palace gates, bows on their shoulders and swords at their sides, a sweet breeze blew through Ayodhya. Flowers fell from the sky. Drums sounded in heaven.",
+      "The gods knew what the worried father could not yet see. His sons were not walking into danger. They were walking into their destiny."
+    ],
+    "keyPoints": [
+      "Dasharatha begged to go himself instead of Rama.",
+      "Vasishtha reminded him that his family always kept its word.",
+      "Rama obeyed without a word, and Lakshmana went with him."
+    ],
     "verse": {
       "ref": "1.20.2",
       "sanskrit": "ऊनषोडशवर्षो मे रामो राजीवलोचनः ।\nन युद्धयोग्यतामस्य पश्यामि सह राक्षसैः ॥",
       "transliteration": "ūnaṣoḍaśavarṣo me rāmo rājīvalocanaḥ ।\nna yuddhayogyatāmasya paśyāmi saha rākṣasaiḥ ॥",
       "meaning": "My lotus-eyed Rama is not yet sixteen. I do not see how he is ready to fight against rakshasas."
+    },
+    "tomorrow": {
+      "title": "Wake Up, Rama",
+      "teaser": "On a quiet riverbank, the sage will wake Rama with words that people still sing every single morning."
     },
     "thought": "Loving someone sometimes means trusting them to go.",
     "reflect": "Is there someone you need to trust a little more, so they can grow?"
@@ -284,8 +668,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "Lessons on the riverbank",
+    "title": "Wake Up, Rama",
+    "subtitle": "On a riverbank, a teacher wakes Rama with words still sung today",
     "pictureIdea": "Dawn by the Sarayu river. Vishwamitra gently wakes Rama and Lakshmana, who are sleeping on grass beds.",
+    "hook": "Every morning, in temples across India, a song is sung to wake up God. It was first spoken by a teacher to a sleeping boy on a riverbank.",
     "story": [
       "Every morning, in temples across India, a song is sung to wake up God. It was first spoken by a teacher to a sleeping boy on a riverbank.",
       "The palace was far behind them now. Vishwamitra led the two princes along the river Sarayu, through fields and forests, until the sun was low. Then he stopped by the water.",
@@ -302,11 +688,52 @@
       "That night they rested with the holy men of that place. Across the river, a dark forest was waiting.",
       "Rama began this day as a student, woken with love by his teacher. Tomorrow, in a forest where no birds sing, he will face his first great test."
     ],
+    "body": [
+      {
+        "h": "Two secret mantras"
+      },
+      "The palace was far behind them now. Vishwamitra led the two princes along the river Sarayu, through fields and forests, until the sun was low. Then he stopped by the water.",
+      "“Rama, come. Wash your face and sip some water. I will teach you two special mantras, Bala and Atibala.”",
+      "Rama washed and sat in front of his teacher, calm and eager.",
+      "“With these mantras,” said Vishwamitra, “you will never feel tired or sick. Hunger and thirst will not trouble you. No demon can surprise you, even in your sleep. In strength and wisdom, no one in all the worlds will be your equal.”",
+      "As Rama learned them, his face shone like the autumn sun. Then he and Lakshmana looked after their teacher with love. They fetched his water and pressed his tired feet.",
+      {
+        "quote": "In strength and wisdom, no one in all the worlds will be your equal.",
+        "by": "Vishwamitra, to Rama",
+        "ref": "Bala Kanda, sarga 22"
+      },
+      {
+        "h": "A night under the stars"
+      },
+      "That night, the two princes, who had slept all their lives on silk and soft pillows, lay down on beds of grass under the open sky. No servants. No lamps. Only the stars above, the sound of the river and their teacher’s quiet breathing. And Valmiki says they slept as peacefully as if they were at home.",
+      {
+        "h": "Wake up, Rama"
+      },
+      "Then, as the sky in the east began to glow pink, Vishwamitra knelt beside the sleeping boy and spoke softly, with great love:",
+      "“Rama, dear son of Kausalya, the dawn has come. Wake up, O best of men. It is time for your morning prayers.”",
+      "Those simple words, spoken by a teacher to his student by a lonely river, have echoed for thousands of years. Today they are the first line of the Suprabhatam, the morning song sung to wake the Lord in temples and homes everywhere.",
+      {
+        "note": "The Venkateswara Suprabhatam, sung every morning at the Tirumala temple, begins with this very verse."
+      },
+      "The princes rose, bathed in the river and prayed to the rising sun. Then they set off again.",
+      "As they walked, Vishwamitra turned the whole land into a storybook. Every hill, every river, every old ruin had a story. He showed them the place where Shiva had burned Kama, the god of desire, with one look from his third eye. The boys listened with wide eyes.",
+      "That night they rested with the holy men of that place. Across the river, a dark forest was waiting.",
+      "Rama began this day as a student, woken with love by his teacher."
+    ],
+    "keyPoints": [
+      "Vishwamitra taught Rama the Bala and Atibala mantras.",
+      "The princes slept on grass as happily as in the palace.",
+      "The sage’s gentle words at dawn became the Suprabhatam."
+    ],
     "verse": {
       "ref": "1.23.2",
       "sanskrit": "कौसल्या सुप्रजा राम पूर्वा सन्ध्या प्रवर्तते ।\nउत्तिष्ठ नरशार्दूल कर्तव्यं दैवमाह्निकम् ॥",
       "transliteration": "kausalyā suprajā rāma pūrvā sandhyā pravartate ।\nuttiṣṭha naraśārdūla kartavyaṃ daivam āhnikam ॥",
       "meaning": "Rama, good son of Kausalya, the morning twilight has come. Rise, tiger among men. It is time for your daily prayers."
+    },
+    "tomorrow": {
+      "title": "The Forest Where No Birds Sang",
+      "teaser": "In a forest where no birds sing, he will face his first great test."
     },
     "thought": "A good day begins with a calm start and a grateful heart.",
     "reflect": "How do you start your mornings? Could you add one quiet minute of gratitude?"
@@ -316,8 +743,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "The forest of Tataka",
+    "title": "The Forest Where No Birds Sang",
+    "subtitle": "Rama faces his first great test in a forest ruled by fear",
     "pictureIdea": "A dark, silent forest with broken trees. Rama stands with his bow drawn as a huge, fierce rakshasi rushes out of a cloud of dust.",
+    "hook": "No birds sang in this forest. Something terrible lived here.",
     "story": [
       "No birds sang in this forest. Something terrible lived here.",
       "At dawn, the travellers crossed the Ganga by boat. In the middle of the river they heard a deep roar. “What is that sound?” asked Rama. “It is the river Sarayu rushing into the Ganga,” said Vishwamitra. The two princes folded their hands and bowed to the meeting of the holy rivers.",
@@ -334,11 +763,52 @@
       "Then, for the first time in years, a gentle breeze moved through the trees. The gods showered flowers on the young prince. And that night, in the most feared forest on earth, three travellers slept in peace.",
       "Courage had brought a dead land back to life. Tomorrow, the delighted sage will give Rama a gift that even the gods would envy."
     ],
+    "body": [
+      {
+        "h": "Crossing the Ganga"
+      },
+      "At dawn, the travellers crossed the Ganga by boat. In the middle of the river they heard a deep roar. “What is that sound?” asked Rama. “It is the river Sarayu rushing into the Ganga,” said Vishwamitra. The two princes folded their hands and bowed to the meeting of the holy rivers.",
+      "On the far side, everything changed. The trees were twisted and broken. The air was heavy. Strange insects screeched in the shadows, and wild animals moved in the dark. Rama gripped his bow. “Master, whose forest is this?”",
+      {
+        "h": "Whose forest is this?"
+      },
+      "“Once, this was a rich and happy land,” said Vishwamitra. “Fields of grain. Busy villages. Temples full of prayer. Now look at it. It has been destroyed by Tataka, a demoness as strong as a thousand elephants. She is Maricha’s mother. Because of a sage’s curse, she became a killer. Nobody who walks in here comes out alive. For the sake of the people, Rama, you must stop her.”",
+      {
+        "note": "Tataka was once a yakshi, a nature spirit. The sage Agastya cursed her to become a man-eating demoness."
+      },
+      "Rama hesitated. All his life he had been taught that a warrior must never hurt a woman. How could he do this and still do what was right?",
+      "Vishwamitra saw the struggle in his eyes. He spoke gently. “Rama, a protector’s first duty is to keep innocent people safe. When one person is destroying thousands of lives, a prince must act, even if it feels hard. This is not cruelty. This is protection.”",
+      {
+        "quote": "To protect his people, a prince must do what is needed, whether it seems kind or harsh.",
+        "by": "Vishwamitra, to Rama",
+        "ref": "Bala Kanda, sarga 25"
+      },
+      "Rama bowed his head and folded his hands. “My father told me to obey you in everything. For the people of this land, I will do as you say.”",
+      {
+        "h": "The battle"
+      },
+      "He raised his bow and pulled the string. The twang echoed through the forest like thunder.",
+      "The forest answered with a roar. Tataka came crashing out of the darkness in a storm of dust, throwing huge rocks, shaking the trees with her rage.",
+      "Even then, Rama did not want to kill her. He only tried to stop her from hurting anyone. But she vanished with her magic and rained stones down on them from the sky. The sun was setting, the time when demons grow strongest.",
+      "“Now, Rama!” cried Vishwamitra.",
+      "Rama took aim. One arrow flew, straight and true. Tataka fell like a mountain, and the forest went silent.",
+      "Then, for the first time in years, a gentle breeze moved through the trees. The gods showered flowers on the young prince. And that night, in the most feared forest on earth, three travellers slept in peace.",
+      "Courage had brought a dead land back to life."
+    ],
+    "keyPoints": [
+      "Tataka had turned a happy land into a dead forest.",
+      "Rama struggled, because he had been taught never to harm a woman.",
+      "He acted to protect the people, and the forest came back to life."
+    ],
     "verse": {
       "ref": "1.25.18",
       "sanskrit": "नृशंसमनृशंसं वा प्रजारक्षणकारणात् । पातकं वा सदोषं वा कर्तव्यं रक्षता सदा ॥",
       "transliteration": "nṛśaṃsam anṛśaṃsaṃ vā prajārakṣaṇakāraṇāt । pātakaṃ vā sadoṣaṃ vā kartavyaṃ rakṣatā sadā ॥",
       "meaning": "For the sake of protecting the people, one who guards them must do what is needed, whether it seems harsh or gentle, and even if it seems to carry some fault."
+    },
+    "tomorrow": {
+      "title": "Weapons of Light",
+      "teaser": "The delighted sage will give Rama a gift that even the gods would envy."
     },
     "thought": "Doing right is not always gentle, but it is always for the good of others.",
     "reflect": "Rama hesitated, asked, and then acted. When you face a hard choice, whose wisdom do you turn to?"
@@ -348,8 +818,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "The gift of divine weapons",
+    "title": "Weapons of Light",
+    "subtitle": "Vishwamitra gives Rama the heavenly weapons, and Rama asks a wise question",
     "pictureIdea": "Vishwamitra seated in a glowing circle in the forest. Shining divine weapons appear in the air as figures of light, bowing to Rama.",
+    "hook": "Power is easy to give. Knowing how to control it is far rarer. That morning, Rama received both.",
     "story": [
       "Power is easy to give. Knowing how to control it is far rarer. That morning, Rama received both.",
       "Vishwamitra woke up smiling. He called Rama to his side and looked at him with deep love.",
@@ -368,11 +840,56 @@
       "Then his voice grew serious. “And here, Rama, you will face Maricha and Subahu.”",
       "Tomorrow, for six days and nights, Rama and Lakshmana will stand guard with no sleep at all."
     ],
+    "body": [
+      {
+        "h": "A teacher’s gift"
+      },
+      "Vishwamitra woke up smiling. He called Rama to his side and looked at him with deep love.",
+      "“Yesterday you were brave,” he said. “But you also did something greater. You did what was right, even when your heart was unsure. I am proud of you, Rama. Now I will give you every heavenly weapon I have. Weapons that even the gods cannot stand against.”",
+      "Rama bathed in the stream and sat facing the rising sun, his mind still. Vishwamitra began to chant.",
+      "One by one, he taught Rama the secret mantras of the heavenly weapons. The wheel of Dharma. The wheel of Time. Indra’s thunderbolt. Shiva’s trident. Weapons of fire and wind. Weapons that bring sleep. Weapons that confuse a whole army. Dozens and dozens, each one strong enough to win a war.",
+      {
+        "h": "The weapons appear"
+      },
+      "Then something amazing happened. The air began to shimmer. Out of the light, the weapons themselves appeared, as glowing living beings, some like fire, some like smoke, some like the sun and moon. They folded their hands before Rama.",
+      "“O Rama, we are your servants,” they said. “Tell us what to do, and we will do it.”",
+      {
+        "quote": "O Rama, we are your servants. Tell us what to do.",
+        "by": "The heavenly weapons, to Rama",
+        "ref": "Bala Kanda, sarga 27"
+      },
+      "Rama touched each one gently, like a friend. “Live in my mind,” he said. “Come when I think of you.” And they melted into him, like light into light.",
+      {
+        "h": "A wise question"
+      },
+      "As they walked on, Rama was quiet for a while. Then he turned to his teacher.",
+      "“Master, you taught me how to send out these weapons. Will you also teach me how to call them back?”",
+      "Vishwamitra stopped and looked at him with new respect. This young man now held the power to destroy whole worlds, and his first thought was how to hold it back. With great joy, the sage taught him that too.",
+      "Rama shared everything with Lakshmana. Valmiki says the two brothers now shone like the sun and the moon walking side by side.",
+      {
+        "h": "Siddhashrama"
+      },
+      "Soon they reached a peaceful grove where deer grazed without fear and birds sang in the trees. “What is this beautiful place?” asked Rama.",
+      "“This is Siddhashrama,” said Vishwamitra softly. “Lord Vishnu himself once lived here. Now it is my home. Here, my ceremony will be held.”",
+      {
+        "note": "Siddhashrama is said to be where Vishnu lived and prayed as Vamana, before he took three great steps to cover the worlds."
+      },
+      "Then his voice grew serious. “And here, Rama, you will face Maricha and Subahu.”"
+    ],
+    "keyPoints": [
+      "Vishwamitra gave Rama every heavenly weapon he knew.",
+      "The weapons appeared as living beings and promised to serve him.",
+      "Rama asked how to call them back, because power must be held with care."
+    ],
     "verse": {
       "ref": "1.1.14",
       "sanskrit": "वेदवेदाङ्गतत्त्वज्ञो धनुर्वेदे च निष्ठितः । सर्वशास्त्रार्थतत्त्वज्ञः स्मृतिमान् प्रतिभानवान् ॥",
       "transliteration": "vedavedāṅgatattvajño dhanurvede ca niṣṭhitaḥ । sarvaśāstrārthatattvajñaḥ smṛtimān pratibhānavān ॥",
       "meaning": "Narada describes Rama: he knows the true meaning of the Vedas and their branches, is a master of archery, understands all the sacred teachings, has a sharp memory and a quick mind."
+    },
+    "tomorrow": {
+      "title": "Six Nights Without Sleep",
+      "teaser": "For six days and nights, Rama and Lakshmana will stand guard with no sleep at all."
     },
     "thought": "Knowing how to hold back power matters as much as having it.",
     "reflect": "Rama asked how to call the weapons back. Where in your life do you need to know when to stop?"
@@ -382,8 +899,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "Guarding the sacred fire",
+    "title": "Six Nights Without Sleep",
+    "subtitle": "Rama and Lakshmana stand guard for six days and nights",
     "pictureIdea": "Night at Siddhashrama. Sages sit around a sacred fire while Rama and Lakshmana stand guard with bows. Dark shapes fill the sky above.",
+    "hook": "Six days. Six nights. No sleep. Two young princes stood between a holy fire and the darkness.",
     "story": [
       "Six days. Six nights. No sleep. Two young princes stood between a holy fire and the darkness.",
       "The holy men of Siddhashrama welcomed them with joy. That same day, Vishwamitra began his ceremony and went completely silent, as part of his vow.",
@@ -401,11 +920,52 @@
       "But far away, in the dark ocean, Maricha opened his eyes. He would never forget the young prince who spared his life. Years later, in another forest, he would meet Rama again, disguised as a golden deer.",
       "Tomorrow, by the river Ganga, the sage tells the princes how that holy river came down from heaven to earth."
     ],
+    "body": [
+      {
+        "h": "The watch begins"
+      },
+      "The holy men of Siddhashrama welcomed them with joy. That same day, Vishwamitra began his ceremony and went completely silent, as part of his vow.",
+      "“When will the demons come?” Rama asked the holy men. “Guard the fire for six days and nights,” they said. “They always strike at the very end.”",
+      "So the brothers began their watch. While the holy men chanted and the fire crackled, Rama and Lakshmana stood with their bows ready. They watched the sky by day and the shadows by night. They did not sleep. The mantras kept hunger and tiredness away. But it was their love and loyalty that kept them standing.",
+      "The days passed. The chanting rose and fell like waves. Nothing came.",
+      {
+        "h": "The demons strike"
+      },
+      "Then, on the sixth day, as the ceremony was nearly finished, the fire suddenly flared up high. A terrible roar tore through the sky. The clouds turned black. Down swooped Maricha and Subahu with their army of demons, filling the sky like a storm. Blood began to rain onto the sacred fire.",
+      "The holy men froze in fear. But Rama’s voice was calm.",
+      "“Watch, Lakshmana.”",
+      "He set the weapon of Manu on his bow and shot it at Maricha. It struck him in the chest. But it did not kill him. It lifted him like a dry leaf in a storm and threw him far, far away, into the middle of the ocean. Rama chose this on purpose. He did not need to take a life when stopping someone was enough.",
+      "Then he called on the fire weapon, and Subahu fell, never to rise again. With the wind weapon, he blew the rest of the demons away like clouds before a strong wind.",
+      "In a moment, the sky was clear. The holy fire burned bright and pure again.",
+      {
+        "h": "Peace at last"
+      },
+      "The holy men cheered with joy. Vishwamitra finished his ceremony, broke his silence and hugged Rama with tears in his eyes. “My son, you have done everything your teacher asked. You have made this place truly blessed.”",
+      {
+        "quote": "I am fulfilled, mighty-armed one. You have done everything your teacher asked.",
+        "by": "Vishwamitra, to Rama",
+        "ref": "Bala Kanda, sarga 30"
+      },
+      "That night, for the first time in six days, the two brothers slept.",
+      "But far away, in the dark ocean, Maricha opened his eyes. He would never forget the young prince who spared his life. Years later, in another forest, he would meet Rama again, disguised as a golden deer.",
+      {
+        "note": "Maricha never forgot this arrow. In the Aranya Kanda, he warns Ravana not to fight Rama, because he remembers this day."
+      }
+    ],
+    "keyPoints": [
+      "The brothers guarded the holy fire for six days and nights without sleep.",
+      "Rama threw Maricha into the ocean instead of killing him.",
+      "Subahu and the other demons were defeated, and the ceremony was completed."
+    ],
     "verse": {
       "ref": "1.1.4",
       "sanskrit": "आत्मवान् को जितक्रोधो द्युतिमान् कोऽनसूयकः । कस्य बिभ्यति देवाश्च जातरोषस्य संयुगे ॥",
       "transliteration": "ātmavān ko jitakrodho dyutimān ko’nasūyakaḥ । kasya bibhyati devāśca jātaroṣasya saṃyuge ॥",
       "meaning": "Valmiki asks: who is self-controlled, has conquered anger, is radiant and free from envy, and yet is so mighty that even the gods fear him when he is roused in battle?"
+    },
+    "tomorrow": {
+      "title": "The River That Fell from Heaven",
+      "teaser": "By the river Ganga, the sage tells the princes how that holy river came down from heaven to earth."
     },
     "thought": "Real strength uses only as much force as is needed.",
     "reflect": "Rama stopped Maricha without killing him. Where could you settle a conflict with less force?"
@@ -415,8 +975,10 @@
     "kanda": "Bala Kanda",
     "week": 2,
     "weekTitle": "Into the forest with Vishwamitra",
-    "title": "The river from heaven",
+    "title": "The River That Fell from Heaven",
+    "subtitle": "The story of how the Ganga came down from heaven, through Rama’s own family",
     "pictureIdea": "The river Ganga pouring down from the sky into Shiva’s matted hair on a Himalayan peak, while King Bhagiratha stands below with folded hands.",
+    "hook": "It took one man his whole life to bring a river down from heaven. And before him, his father and grandfather had tried, and failed.",
     "story": [
       "It took one man his whole life to bring a river down from heaven. And before him, his father and grandfather had tried, and failed.",
       "With the ceremony finished, the holy men said, “King Janaka of Mithila is holding a great ceremony. In his palace is a mighty bow that nobody has ever been able to string. Come and see it.” So Vishwamitra set off north with the princes.",
@@ -433,11 +995,54 @@
       "Rama listened in silence, his heart full. The blood of such patience flowed in his own veins.",
       "Tomorrow, the travellers find an empty hermitage where a woman has been waiting, unseen, for thousands of years."
     ],
+    "body": [
+      {
+        "h": "On to Mithila"
+      },
+      "With the ceremony finished, the holy men said, “King Janaka of Mithila is holding a great ceremony. In his palace is a mighty bow that nobody has ever been able to string. Come and see it.” So Vishwamitra set off north with the princes.",
+      "One evening they reached the river Ganga. Rama looked at the shining water. “Master, how did this holy river come to earth?”",
+      "Vishwamitra smiled. “It is a story about your own family, Rama.”",
+      {
+        "h": "Sixty thousand sons"
+      },
+      "Long ago, King Sagara of Ayodhya held a horse sacrifice. Indra stole the sacred horse and hid it deep under the earth, beside the great sage Kapila. Sagara’s sixty thousand sons dug through the earth looking for it. When they found the horse near the sage, they rushed at him, shouting, “Thief!” Kapila opened his eyes, and in one blazing moment, all sixty thousand were burned to ashes.",
+      "Their souls could not rest. Only the holy waters of the Ganga, the river of heaven, could bring them peace. Sagara’s grandson Anshuman prayed for the rest of his life, and died without success. His son Dilipa prayed too, and also died without success.",
+      {
+        "h": "Bhagiratha"
+      },
+      "Then came Dilipa’s son, Bhagiratha.",
+      "Bhagiratha gave up his throne and went to the mountains. He prayed with his arms raised, surrounded by fire, for a thousand years. At last Brahma appeared. “Your wish is granted. But the earth cannot take the force of Ganga falling from heaven. Only Shiva can hold her.”",
+      {
+        "quote": "The earth cannot bear the falling Ganga. No one but Shiva can hold her.",
+        "by": "Brahma, to Bhagiratha",
+        "ref": "Bala Kanda, sarga 42"
+      },
+      "So Bhagiratha prayed again, standing on the tip of one toe for a whole year, until Shiva agreed.",
+      {
+        "h": "Caught in Shiva’s hair"
+      },
+      "Ganga came rushing down from heaven, proud and roaring, planning to sweep Shiva away. But Shiva simply caught her in his long, tangled hair. She was lost there for years. Only when Bhagiratha prayed once more did Shiva gently let her go.",
+      "And then, what a sight! The Ganga poured down in shining streams, sparkling with fish, glittering like a thousand moons. The gods gathered in the sky to watch. Bhagiratha drove his chariot ahead, and the holy river followed him across the land.",
+      "At last she reached the ashes of Sagara’s sons, washed over them and set their souls free. Because of Bhagiratha, she is also called Bhagirathi. Even today, a huge effort that never gives up is called a “Bhagiratha effort.”",
+      {
+        "note": "The ocean is called sagara in Sanskrit, after King Sagara, whose sons dug deep into the earth searching for the horse."
+      },
+      "Rama listened in silence, his heart full. The blood of such patience flowed in his own veins."
+    ],
+    "keyPoints": [
+      "Sagara’s sixty thousand sons were burned to ashes by the sage Kapila.",
+      "Three generations prayed for the Ganga; Bhagiratha finally succeeded.",
+      "Shiva caught the falling river in his hair to save the earth."
+    ],
     "verse": {
       "ref": "1.1.16",
       "sanskrit": "सर्वदाभिगतः सद्भिः समुद्र इव सिन्धुभिः । आर्यः सर्वसमश्चैव सदैकप्रियदर्शनः ॥",
       "transliteration": "sarvadābhigataḥ sadbhiḥ samudra iva sindhubhiḥ । āryaḥ sarvasamaścaiva sadaikapriyadarśanaḥ ॥",
       "meaning": "Narada describes Rama: good people always come to him, as rivers flow to the ocean. He is noble, treats everyone equally, and is always a joy to see."
+    },
+    "tomorrow": {
+      "title": "The Woman Who Waited",
+      "teaser": "The travellers find an empty hermitage where a woman has been waiting, unseen, for thousands of years."
     },
     "thought": "Some blessings take generations of patient effort.",
     "reflect": "What “Bhagiratha effort” are you making in your life? What helps you keep going?"
@@ -447,8 +1052,10 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "Ahalya is set free",
+    "title": "The Woman Who Waited",
+    "subtitle": "Rama frees Ahalya, who has waited unseen for thousands of years",
     "pictureIdea": "A silent, overgrown hermitage. A radiant woman appears out of a soft glow, and Rama and Lakshmana bow at her feet.",
+    "hook": "For thousands of years, a woman had waited, unseen, in an empty hermitage. She was waiting for one footstep.",
     "story": [
       "For thousands of years, a woman had waited, unseen, in an empty hermitage. She was waiting for one footstep.",
       "Near Mithila, the travellers passed a hermitage that was beautiful but completely empty. Grass grew over the paths. The fire altar was cold. And yet the place felt holy, as if someone was quietly praying there. “Master, who lived here?” asked Rama.",
@@ -467,11 +1074,53 @@
       "Nobody is ever beyond God’s grace.",
       "Tomorrow, in the city of Mithila, we will hear how a proud king tried to steal a holy man’s cow, and lost everything."
     ],
+    "body": [
+      {
+        "h": "An empty hermitage"
+      },
+      "Near Mithila, the travellers passed a hermitage that was beautiful but completely empty. Grass grew over the paths. The fire altar was cold. And yet the place felt holy, as if someone was quietly praying there. “Master, who lived here?” asked Rama.",
+      "Vishwamitra’s voice became soft. “This was the home of the great sage Gautama and his wife Ahalya, a woman of rare beauty and goodness.”",
+      {
+        "h": "A mistake and a curse"
+      },
+      "Then he told the story. One day, while Gautama was away, Indra, the king of the gods, came to Ahalya disguised as her husband. Ahalya gave in to him. As Indra was slipping away, Gautama came home and saw everything.",
+      "Gautama’s anger burned. He cursed Indra. Then he turned to his wife.",
+      "“For thousands of years you will live here unseen by anyone,” he said. “Fasting, living on air, lying in ashes, burning in your own regret. When Rama, son of Dasharatha, comes into this forest, you will be made pure again. When you welcome him as your guest, you will come back to me.” Then Gautama left for the Himalayas.",
+      "And so, for ages, Ahalya had lived invisible in that silent place. Seasons came and went. Rains fell and stopped. Nobody saw her. Nobody spoke to her. She only prayed, and waited.",
+      "“Go in, Rama,” said Vishwamitra gently. “Set her free.”",
+      {
+        "h": "The footstep"
+      },
+      "Rama stepped through the gate.",
+      "In that very moment, the air began to glow. Ahalya appeared before them, shining like a flame that had been hidden in smoke, like the full moon coming out from behind a cloud. Her long years of prayer had washed away every trace of her mistake.",
+      {
+        "quote": "She shone like a flame hidden in smoke, like the full moon behind a cloud.",
+        "by": "Valmiki, describing Ahalya",
+        "ref": "Bala Kanda, sarga 49"
+      },
+      "And what did Rama do? He did not judge her. He did not ask about her past. He and Lakshmana bowed down and touched her feet, the way you honour a respected elder.",
+      {
+        "note": "Many later tellings say Ahalya was turned to stone and freed by the touch of Rama’s foot. In Valmiki, she is unseen, not stone, and it is Rama who touches her feet."
+      },
+      "Tears of joy filled Ahalya’s eyes. She remembered her husband’s words. With trembling hands, she offered them water and fruit. And Rama accepted her welcome with respect.",
+      "At once, flowers rained from the sky. Heavenly drums sounded. The gods cried out, “Blessed is Ahalya!” And Gautama, feeling that she was free, came home at last. Husband and wife were together again.",
+      "This is one of the most tender moments in the whole Ramayana. Ahalya had made a mistake. She had suffered and she had repented. And when the Lord finally came, he did not come to blame her. He came to bow at her feet.",
+      "Nobody is ever beyond God’s grace."
+    ],
+    "keyPoints": [
+      "Ahalya was cursed to live unseen until Rama came.",
+      "Rama did not judge her. He bowed and touched her feet.",
+      "No one is ever beyond God’s grace."
+    ],
     "verse": {
       "ref": "1.1.3",
       "sanskrit": "चारित्रेण च को युक्तः सर्वभूतेषु को हितः ।\nविद्वान् कः कः समर्थश्च कश्चैकप्रियदर्शनः ॥",
       "transliteration": "cāritreṇa ca ko yuktaḥ sarvabhūteṣu ko hitaḥ ।\nvidvān kaḥ kaḥ samarthaśca kaścaikapriyadarśanaḥ ॥",
       "meaning": "Valmiki asks: who is of good conduct and kind to all beings? Who is wise, who is capable, and whose very sight brings joy?"
+    },
+    "tomorrow": {
+      "title": "A Stick Against Every Weapon",
+      "teaser": "In the city of Mithila, we will hear how a proud king tried to steal a holy man’s cow, and lost everything."
     },
     "thought": "Grace does not ask about the past. It opens the way to a new beginning.",
     "reflect": "Is there someone you could honour today instead of remembering their mistake?"
@@ -481,8 +1130,10 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "The king and the sage",
+    "title": "A Stick Against Every Weapon",
+    "subtitle": "A proud king attacks a holy man, and learns what true power is",
     "pictureIdea": "A royal army clashing with soldiers springing from a wish-fulfilling cow. Sage Vasishtha stands calmly in front, holding a simple wooden staff.",
+    "hook": "A king threw every weapon he had at a holy man holding nothing but a wooden stick. What happened next changed him forever.",
     "story": [
       "A king threw every weapon he had at a holy man holding nothing but a wooden stick. What happened next changed him forever.",
       "King Janaka welcomed Vishwamitra to Mithila with great honour. Next to him stood his priest Shatananda, the son of Ahalya and Gautama. When he heard that Rama had set his mother free, Shatananda’s eyes filled with grateful tears. He turned to Rama.",
@@ -502,11 +1153,58 @@
       "In that moment, the king made a choice. He would give up his throne, and his pride. He would become a holy man himself, as great as Vasishtha.",
       "His worst defeat had become the start of his greatest victory. Tomorrow, we will see how hard that road was, and how many times he fell."
     ],
+    "body": [
+      {
+        "h": "In Mithila"
+      },
+      "King Janaka welcomed Vishwamitra to Mithila with great honour. Next to him stood his priest Shatananda, the son of Ahalya and Gautama. When he heard that Rama had set his mother free, Shatananda’s eyes filled with grateful tears. He turned to Rama.",
+      "“Do you know how lucky you are to have Vishwamitra as your teacher? Let me tell you who he really is.”",
+      {
+        "h": "The wonderful cow"
+      },
+      "Long ago, Vishwamitra was not a holy man. He was a mighty king, and he ruled the earth for thousands of years. One day, travelling with his huge army, he came to the home of the sage Vasishtha. Vasishtha welcomed him and fed every one of his soldiers a royal feast. Every bit of it came from Shabala, Vasishtha’s magical cow, who could give anything that was asked of her.",
+      {
+        "note": "Valmiki calls the wonderful cow Shabala. In other stories she is known as Kamadhenu or Nandini."
+      },
+      "The king’s eyes lit up with greed. “Give me this cow,” he said. “I will give you a hundred thousand cows for her. Jewels. Elephants. Anything you want.”",
+      "“Shabala is my whole life,” said Vasishtha gently. “I cannot give her away.”",
+      {
+        "quote": "Shabala is my wealth, my life, my everything. I cannot give her away.",
+        "by": "Vasishtha, to King Vishwamitra",
+        "ref": "Bala Kanda, sarga 53"
+      },
+      "The king’s pride flared up. He ordered his soldiers to take her by force. Shabala broke free and ran to Vasishtha, crying. “Master, have you abandoned me?”",
+      "“Never,” said Vasishtha. “Defend yourself.”",
+      "Shabala let out a mighty cry, and from her came armies of warriors who defeated the king’s soldiers. When the king’s hundred sons attacked Vasishtha, the sage burned them to ashes with a single sound.",
+      {
+        "h": "Every weapon"
+      },
+      "Heartbroken and humiliated, the king went to the Himalayas. He prayed to Shiva for years and won every heavenly weapon there was. Then he came back, burning for revenge.",
+      "Weapon after weapon flew at Vasishtha. Fire. Wind. Thunder. And then the most terrible weapon of all, the Brahmastra. The heavens shook.",
+      "Vasishtha simply raised his wooden staff.",
+      "One by one, every weapon flew into it and disappeared, swallowed like rivers flowing into the ocean. Not one touched him. The holy man stood calm, glowing like fire.",
+      {
+        "h": "A new beginning"
+      },
+      "The king lowered his bow. His hands were empty. And from deep in his defeat came words that changed his life:",
+      "“Shame on a warrior’s strength! The power of the spirit is the only true power. With one stick, a holy man has destroyed all my weapons.”",
+      "In that moment, the king made a choice. He would give up his throne, and his pride. He would become a holy man himself, as great as Vasishtha.",
+      "His worst defeat had become the start of his greatest victory."
+    ],
+    "keyPoints": [
+      "King Vishwamitra tried to take Vasishtha’s cow by force.",
+      "Every weapon he threw vanished into Vasishtha’s wooden staff.",
+      "His defeat made him choose a new life as a holy man."
+    ],
     "verse": {
       "ref": "1.56.23",
       "sanskrit": "धिग्बलं क्षत्रियबलं ब्रह्मतेजोबलं बलम् ।\nएकेन ब्रह्मदण्डेन सर्वास्त्राणि हतानि मे ॥",
       "transliteration": "dhig balaṃ kṣatriyabalaṃ brahmatejobalaṃ balam ।\nekena brahmadaṇḍena sarvāstrāṇi hatāni me ॥",
       "meaning": "Shame on a warrior’s strength. The light of the spirit is the real strength. With a single sage’s staff, all my weapons have been destroyed."
+    },
+    "tomorrow": {
+      "title": "He Fell, and Rose Again",
+      "teaser": "How hard that road was, and how many times he fell."
     },
     "thought": "Defeat can be the doorway to a higher goal.",
     "reflect": "Vishwamitra turned his greatest humiliation into a new purpose. What setback could you see differently?"
@@ -516,10 +1214,12 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "The long road to becoming a sage",
+    "title": "He Fell, and Rose Again",
+    "subtitle": "Vishwamitra falls again and again on the road to becoming a great sage",
     "pictureIdea": "Vishwamitra sitting in deep meditation on a mountain, unmoving, as seasons change around him. Brahma appears in the sky to bless him.",
+    "hook": "Vishwamitra failed. And failed again. And failed once more. And then he became one of the greatest holy men who ever lived.",
     "story": [
-      "He failed. And failed again. And failed once more. And then he became one of the greatest holy men who ever lived.",
+      "Vishwamitra failed. And failed again. And failed once more. And then he became one of the greatest holy men who ever lived.",
       "Shatananda went on with the story. Vishwamitra took off his crown and walked into the forest with nothing. But he soon found out that winning kingdoms was easy. Winning over yourself is much harder.",
       "After a thousand years of prayer, Brahma appeared. “You are now a royal sage.” Vishwamitra bowed, but his heart sank. Only a royal sage? He had not given up everything to be half a holy man. So he went back to his prayers.",
       "Then the tests came.",
@@ -538,11 +1238,55 @@
       "Vishwamitra’s story teaches us something precious. It does not matter how many times we fall. It matters that we get up again.",
       "Tomorrow, King Janaka will finally show the princes the great bow that no king on earth has ever been able to lift."
     ],
+    "body": [
+      {
+        "h": "Only half way"
+      },
+      "Shatananda went on with the story. Vishwamitra took off his crown and walked into the forest with nothing. But he soon found out that winning kingdoms was easy. Winning over yourself is much harder.",
+      "After a thousand years of prayer, Brahma appeared. “You are now a royal sage.” Vishwamitra bowed, but his heart sank. Only a royal sage? He had not given up everything to be half a holy man. So he went back to his prayers.",
+      {
+        "h": "The tests"
+      },
+      "Then the tests came.",
+      "First, a king named Trishanku begged to go to heaven in his own body. Out of pity, Vishwamitra used his powers to lift him up. When the gods pushed Trishanku back down, Vishwamitra was so angry that he began to create a whole new heaven of stars just for him. The gods had to come and make peace. Trishanku was saved, but all the power Vishwamitra had built up over years was gone.",
+      "He began again.",
+      "Later he met a frightened boy named Shunahshepa, who was about to be sacrificed. Vishwamitra taught him holy prayers that pleased the gods, and the boy’s life was saved. A kind deed. But once again, his power was used up.",
+      "He began again.",
+      "Then the gods sent the heavenly dancer Menaka. Vishwamitra fell in love, and ten years went by like a single day. When he finally woke up to what had happened, he did not blame her. He sent her away kindly, and walked north alone, to begin again.",
+      {
+        "note": "Vishwamitra and Menaka had a daughter, Shakuntala. Her story is told in the Mahabharata, not in the Ramayana."
+      },
+      "Years later, the gods sent another dancer, Rambha. This time Vishwamitra lost his temper and cursed her. At once he felt all his good merit slip away. He sat down, crushed, and made a promise to himself:",
+      "“Never again will anger or desire rule me. I will not speak. I will not even breathe until I reach my goal.”",
+      {
+        "h": "Victory over himself"
+      },
+      "For a thousand years he sat perfectly still. The oceans churned. The mountains shook. Even the sun grew dim before the fire of his prayer.",
+      "At last Brahma came with all the gods. “Welcome, Brahmarshi, greatest of holy men,” he said. “You have done it.”",
+      "But Vishwamitra had one last wish. “Let Vasishtha himself say so.”",
+      "And Vasishtha came. The holy man whose stick had once defeated him now hugged him and said, “You are a Brahmarshi.” The two old enemies became friends.",
+      {
+        "quote": "You are a Brahmarshi, without a doubt.",
+        "by": "Vasishtha, to Vishwamitra",
+        "ref": "Bala Kanda, sarga 65"
+      },
+      "Shatananda looked at Rama. “This is the teacher who walks beside you.”",
+      "Vishwamitra’s story teaches us something precious. It does not matter how many times we fall. It matters that we get up again."
+    ],
+    "keyPoints": [
+      "Vishwamitra lost his merit through pity, kindness, love and anger.",
+      "Each time, he began again.",
+      "At last even Vasishtha called him a Brahmarshi, and the two became friends."
+    ],
     "verse": {
       "ref": "1.1.12",
       "sanskrit": "धर्मज्ञः सत्यसन्धश्च प्रजानां च हिते रतः ।\nयशस्वी ज्ञानसम्पन्नः शुचिर्वश्यः समाधिमान् ॥",
       "transliteration": "dharmajñaḥ satyasandhaśca prajānāṃ ca hite rataḥ ।\nyaśasvī jñānasampannaḥ śucirvaśyaḥ samādhimān ॥",
       "meaning": "Narada describes Rama: he knows what is right, is true to his word, works for the good of his people, is renowned and wise, pure, self-controlled and steady in mind."
+    },
+    "tomorrow": {
+      "title": "The Bow No King Could Lift",
+      "teaser": "King Janaka will finally show the princes the great bow that no king on earth has ever been able to lift."
     },
     "thought": "The hardest enemies to conquer are anger and desire within us.",
     "reflect": "Vishwamitra failed many times and began again each time. What would you try again if you were not afraid of failing?"
@@ -552,8 +1296,10 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "Shiva’s bow",
+    "title": "The Bow No King Could Lift",
+    "subtitle": "Rama lifts the bow of Shiva that no king could move",
     "pictureIdea": "A great hall in Mithila. Rama, calm, holds a huge bow bent into a curve as it snaps in the middle with a flash of light. Kings and sages watch in awe; Sita stands at a balcony.",
+    "hook": "Kings from all over the world had tried to lift it. Not one had even moved it. Now a quiet young prince walked towards it.",
     "story": [
       "Kings from all over the world had tried to lift it. Not one had even moved it. Now a quiet young prince walked towards it.",
       "The next morning, King Janaka’s great hall was packed. Holy men, ministers and nobles filled every seat. Janaka bowed to Vishwamitra. “How can I serve you?”",
@@ -573,11 +1319,54 @@
       "And somewhere in the palace, a young woman who had been waiting for this day finally smiled.",
       "Tomorrow, a messenger gallops to Ayodhya with news that will make an old father cry, this time with joy."
     ],
+    "body": [
+      {
+        "h": "King Janaka’s hall"
+      },
+      "The next morning, King Janaka’s great hall was packed. Holy men, ministers and nobles filled every seat. Janaka bowed to Vishwamitra. “How can I serve you?”",
+      "“These are the sons of King Dasharatha,” said the sage. “They would like to see your famous bow.”",
+      {
+        "h": "The story of Sita"
+      },
+      "Janaka’s face grew serious. “This bow belonged to Lord Shiva himself. Long ago it was given to my family, and we have worshipped it ever since.",
+      "“One day, when I was ploughing a field to prepare for a ceremony, the earth opened under my plough. And there, lying in the soil, was a baby girl, shining like gold. I picked her up and raised her as my own daughter. I named her Sita, for she came from the earth. She is a gift from Mother Earth herself.",
+      {
+        "note": "The name Sita means “furrow”, the line a plough makes in the earth, because Janaka found her in a ploughed field."
+      },
+      "“I promised that she would only marry a man of matchless strength. Whoever could string Shiva’s bow would win her hand. Kings came from every corner of the earth. Not one of them could even lift it. Angry and ashamed, they surrounded my city and attacked us for a whole year. Only the grace of the gods saved us.” He turned to Vishwamitra. “If Rama can string this bow, Sita will be his.”",
+      {
+        "quote": "My daughter, risen from the earth, will be given only to one of matchless strength.",
+        "by": "King Janaka",
+        "ref": "Bala Kanda, sarga 66"
+      },
+      {
+        "h": "The bow"
+      },
+      "At his command, the bow was brought in. It lay in a huge iron box on a cart with eight wheels. It took five thousand strong men to pull it into the hall. The whole room went quiet.",
+      "Vishwamitra turned to Rama. “Look at the bow, my child.”",
+      "Rama walked up and opened the box. He looked at the great bow for a moment. Then, with folded hands, he asked, “May I touch it? May I try to lift it and string it?”",
+      "The sage and the king nodded.",
+      "Rama took hold of the bow in the middle. And as easily as you might pick up a flower, he lifted it high into the air. Thousands of people gasped. He bent it, tied the string, and pulled it back to his ear.",
+      "CRACK!",
+      "With a sound like a mountain splitting in two, like thunder over the sea, the bow of Shiva broke in half.",
+      "The ground shook. Almost everyone in the hall fell to the floor. Only Vishwamitra, Janaka, Rama and Lakshmana stayed standing.",
+      "When the dust settled, Janaka rose with tears running down his face. “I have seen the strength of Dasharatha’s son. It is beyond anything I imagined. My Sita will marry Rama. My promise is fulfilled.”",
+      "And somewhere in the palace, a young woman who had been waiting for this day finally smiled."
+    ],
+    "keyPoints": [
+      "Janaka found Sita in the earth and raised her as his daughter.",
+      "No king had ever been able to lift Shiva’s bow.",
+      "Rama lifted it like a flower, strung it, and broke it in two."
+    ],
     "verse": {
       "ref": "1.1.8",
       "sanskrit": "इक्ष्वाकुवंशप्रभवो रामो नाम जनैः श्रुतः । नियतात्मा महावीर्यो द्युतिमान् धृतिमान् वशी ॥",
       "transliteration": "ikṣvākuvaṃśaprabhavo rāmo nāma janaiḥ śrutaḥ । niyatātmā mahāvīryo dyutimān dhṛtimān vaśī ॥",
       "meaning": "Narada says: there is one born in the family of Ikshvaku, known to all as Rama. He is self-controlled, of great strength, radiant, steady and master of himself."
+    },
+    "tomorrow": {
+      "title": "Joy Rides to Ayodhya",
+      "teaser": "A messenger gallops to Ayodhya with news that will make an old father cry, this time with joy."
     },
     "thought": "True strength is calm and humble. Rama asked permission before touching the bow.",
     "reflect": "Rama asked before he acted, even when he knew he could do it. Where could more humility help you today?"
@@ -587,8 +1376,10 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "Two families meet",
+    "title": "Joy Rides to Ayodhya",
+    "subtitle": "Good news reaches Ayodhya, and two royal families become one",
     "pictureIdea": "King Dasharatha’s chariots and elephants arriving at the gates of Mithila. King Janaka steps forward with folded hands to welcome him.",
+    "hook": "Not long ago, Dasharatha had sent his son away with tears. Now a messenger was racing to Ayodhya with news that would make the old king cry again, this time with happiness.",
     "story": [
       "Not long ago, Dasharatha had sent his son away with tears. Now a messenger was racing to Ayodhya with news that would make the old king cry again, this time with happiness.",
       "Janaka sent his fastest messengers. They rode for three nights without rest. Then, covered in dust and out of breath, they stood before Dasharatha.",
@@ -604,11 +1395,50 @@
       "The king who had once begged the gods for a single son would now see all four of his sons married on the same day. God had answered his prayer beyond his wildest dreams.",
       "Tomorrow, before the sacred fire, a father will place his daughter’s hand in Rama’s and say words that brides still hear today."
     ],
+    "body": [
+      {
+        "h": "Riders from Mithila"
+      },
+      "Janaka sent his fastest messengers. They rode for three nights without rest. Then, covered in dust and out of breath, they stood before Dasharatha.",
+      "“Your Majesty, we bring wonderful news! Your son Rama has lifted and broken the great bow of Shiva in Mithila! King Janaka wants to give his daughter Sita to Rama in marriage. He invites you to come with your family.”",
+      "For a moment the old king could not speak. His Rama, the boy who had walked into a dark forest, had protected the holy men, broken the bow of Shiva and won the hand of Janaka’s daughter.",
+      "He turned to Vasishtha and his ministers. “What do you say?” They all cried out together, “It is a blessed match! Let us go!” Dasharatha laughed with joy. “Then we leave at sunrise.”",
+      {
+        "h": "Father and sons"
+      },
+      "The next morning, a grand procession wound out of Ayodhya. The king, the holy men, the princes Bharata and Shatrughna, ministers, soldiers, elephants and carts full of gifts. After four days, they reached Mithila.",
+      "Janaka came out to meet them with open arms. “Today my family is truly blessed.” Then Rama and Lakshmana came and touched their father’s feet. Dasharatha pulled them into his arms, and for a long time he could not let go.",
+      {
+        "quote": "Today my family is truly blessed.",
+        "by": "King Janaka, to King Dasharatha",
+        "ref": "Bala Kanda, sarga 69"
+      },
+      {
+        "h": "Two families"
+      },
+      "The next day, before the whole court, Vasishtha recited the long line of Rama’s ancestors, kings going all the way back to Manu, the first king. Then Janaka proudly told the story of his own family. Two great families, joined by goodness, listened with pride.",
+      "Then Janaka made a generous offer. “I give my daughter Sita to Rama, and my younger daughter Urmila to Lakshmana.”",
+      {
+        "note": "Later Indian poets and storytellers came to honour Urmila for her quiet sacrifice when Lakshmana leaves with Rama. Valmiki says little about her."
+      },
+      "Vishwamitra and Vasishtha smiled at each other. “Your brother has two lovely daughters, Mandavi and Shrutakirti,” they said. “Let them marry Bharata and Shatrughna, so our two families become one.” Everyone agreed with great joy.",
+      "Before the wedding, Dasharatha gave away huge gifts of cows, gold and silver to holy and learned people, as a blessing for each of his sons. All of Mithila rang with music, laughter and prayer.",
+      "The king who had once begged the gods for a single son would now see all four of his sons married on the same day. God had answered his prayer beyond his wildest dreams."
+    ],
+    "keyPoints": [
+      "Dasharatha cried with joy at the news from Mithila.",
+      "He held Rama and Lakshmana close after their long time away.",
+      "All four brothers would be married on the same day."
+    ],
     "verse": {
       "ref": "1.1.17",
       "sanskrit": "स च सर्वगुणोपेतः कौसल्यानन्दवर्धनः । समुद्र इव गाम्भीर्ये धैर्येण हिमवानिव ॥",
       "transliteration": "sa ca sarvaguṇopetaḥ kausalyānandavardhanaḥ । samudra iva gāmbhīrye dhairyeṇa himavāniva ॥",
       "meaning": "Narada says: Rama, who has every good quality and increases his mother Kausalya’s joy, is as deep as the ocean and as steady as the Himalayas."
+    },
+    "tomorrow": {
+      "title": "Like Your Own Shadow",
+      "teaser": "Before the sacred fire, a father will place his daughter’s hand in Rama’s and say words that brides still hear today."
     },
     "thought": "A family is made stronger when it opens its arms to another.",
     "reflect": "Dasharatha’s fear turned to joy. Think of a time when something you dreaded turned out to be a blessing."
@@ -618,8 +1448,10 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "The wedding",
+    "title": "Like Your Own Shadow",
+    "subtitle": "Rama and Sita are married before the sacred fire",
     "pictureIdea": "A sacred fire under a decorated canopy. Janaka places Sita’s hand in Rama’s. The three other couples stand nearby, and flowers fall from the sky.",
+    "hook": "Before a sacred fire, a father placed his daughter’s hand in Rama’s. The words he spoke are still heard at weddings today.",
     "story": [
       "Before a sacred fire, a father placed his daughter’s hand in Rama’s. The words he spoke are still heard at weddings today.",
       "The wedding day was bright and blessed. The hall sparkled with flower garlands, golden pots, lamps and flowing silk. Conch shells sounded. In the centre, Vasishtha lit the sacred fire. The four princes walked in, dressed in shining silk and jewels, their faces glowing.",
@@ -636,11 +1468,54 @@
       "But on this day, there was only joy. Two souls who were made for each other had found each other at last.",
       "Tomorrow, on the road home, the sky turns black, and a fierce warrior blocks their way."
     ],
+    "body": [
+      {
+        "h": "The wedding hall"
+      },
+      "The wedding day was bright and blessed. The hall sparkled with flower garlands, golden pots, lamps and flowing silk. Conch shells sounded. In the centre, Vasishtha lit the sacred fire. The four princes walked in, dressed in shining silk and jewels, their faces glowing.",
+      "Then King Janaka led Sita into the hall.",
+      {
+        "h": "A father’s words"
+      },
+      "She was covered in jewels, as bright as a flame, her eyes looking down. Janaka placed her before the fire, facing Rama. His voice shook with feeling as he spoke:",
+      "“This is my daughter Sita. She will walk beside you in goodness all your life. Accept her. May you be blessed. Take her hand in yours. She is devoted and pure, and she will follow you always, like your own shadow.”",
+      "He poured holy water over their joined hands. At that moment, heaven burst into joy. The gods and holy men cried out, “Wonderful! Wonderful!” Heavenly drums thundered, and flowers poured down from the sky like rain.",
+      "Then Janaka turned to Lakshmana. “Come, Lakshmana. Take Urmila’s hand.” He gave Mandavi to Bharata, and Shrutakirti to Shatrughna.",
+      {
+        "note": "Mandavi and Shrutakirti were the daughters of Kushadhvaja, King Janaka’s younger brother."
+      },
+      "Hand in hand, the four couples walked around the sacred fire as the priests chanted and the two kings wiped away happy tears. Heavenly dancers danced in the sky. Valmiki says it felt as if the whole world was celebrating.",
+      {
+        "h": "Goodbyes"
+      },
+      "When the celebrations were over, Vishwamitra hugged both kings and blessed the young couples. Then he turned north and walked away towards the Himalayas. He had come to Ayodhya and borrowed two boys. He was giving them back as heroes and husbands.",
+      "Janaka gave his daughters a goodbye fit for queens: cows, fine cloth, elephants, horses, chariots and helpers. The people of Mithila lined the streets, crying and smiling at the same time, as their beloved princesses left for their new home.",
+      {
+        "h": "A love that would last"
+      },
+      "Valmiki tells us that Rama and Sita loved each other deeply from the very first day. Rama loved her for her goodness, and even more for her beautiful heart. And Sita understood Rama so well that she knew his thoughts before he spoke them.",
+      {
+        "quote": "Rama loved Sita for her goodness and beauty, and even more with all his heart.",
+        "by": "Valmiki",
+        "ref": "Bala Kanda, sarga 77"
+      },
+      "In the years to come, their love would be tested by exile, by separation, by an ocean and by a war. It would never break.",
+      "But on this day, there was only joy. Two souls who were made for each other had found each other at last."
+    ],
+    "keyPoints": [
+      "Janaka gave Sita to Rama with words still heard at weddings.",
+      "All four brothers were married together.",
+      "Rama and Sita’s love would survive every test to come."
+    ],
     "verse": {
       "ref": "1.73.27",
       "sanskrit": "इयं सीता मम सुता सहधर्मचरी तव । प्रतीच्छ चैनां भद्रं ते पाणिं गृह्णीष्व पाणिना ॥",
       "transliteration": "iyaṃ sītā mama sutā sahadharmacarī tava । pratīccha caināṃ bhadraṃ te pāṇiṃ gṛhṇīṣva pāṇinā ॥",
       "meaning": "This is my daughter Sita, your partner in dharma. Accept her, and may good fortune be yours. Take her hand in your hand."
+    },
+    "tomorrow": {
+      "title": "The Warrior on the Road Home",
+      "teaser": "On the road home, the sky turns black, and a fierce warrior blocks their way."
     },
     "thought": "A marriage rooted in dharma is a journey walked side by side.",
     "reflect": "Janaka called Sita Rama’s partner in dharma. Who walks the path of what is right beside you?"
@@ -650,8 +1525,10 @@
     "kanda": "Bala Kanda",
     "week": 3,
     "weekTitle": "Mithila and the wedding",
-    "title": "Parashurama and the road home",
+    "title": "The Warrior on the Road Home",
+    "subtitle": "A fierce warrior sage challenges Rama on the road home",
     "pictureIdea": "A stormy sky on the road to Ayodhya. The fierce sage Parashurama, with an axe on his shoulder and a great bow in his hand, faces Rama, who stands calm and steady.",
+    "hook": "The wedding was over. The road home was full of joy. Then the sky turned black, and a warrior who had once defeated every king on earth stood in their way.",
     "story": [
       "The wedding was over. The road home was full of joy. Then the sky turned black, and a warrior who had once defeated every king on earth stood in their way.",
       "The royal procession was halfway home when strange signs began. Birds screamed. A wild wind tore at the flags. Dust swirled, and darkness covered the sun. Then, out of the gloom, a huge figure appeared, blazing like fire, an axe on his shoulder and a great bow in his hand.",
@@ -671,12 +1548,56 @@
       "Here Valmiki ends the first part of the Ramayana. The young prince has proved his courage, won his bride and come home in glory.",
       "But a storm is coming that no one in Ayodhya can see. Soon, the happiest day in the kingdom will turn into its saddest."
     ],
+    "body": [
+      {
+        "h": "A darkening sky"
+      },
+      "The royal procession was halfway home when strange signs began. Birds screamed. A wild wind tore at the flags. Dust swirled, and darkness covered the sun. Then, out of the gloom, a huge figure appeared, blazing like fire, an axe on his shoulder and a great bow in his hand.",
+      "It was Parashurama, the warrior sage who had defeated the kings of the earth again and again.",
+      {
+        "note": "Parashurama is himself honoured as an avatar of Vishnu. So in this meeting, Valmiki’s listeners saw two forms of the Lord face to face."
+      },
+      "Dasharatha went pale. He rushed forward with folded hands. “Great sage, please spare my sons! I beg you!” But Parashurama did not even look at him. His eyes were fixed on Rama.",
+      "“So you are the one who broke Shiva’s bow,” he said. “That bow was old and weak. This is the bow of Vishnu, just as mighty. String it, if you are strong enough. Then we will fight.”",
+      {
+        "h": "Rama answers"
+      },
+      "Rama stepped forward. His face was calm, but his voice was firm.",
+      "“You speak to me as if I have no strength. Now you will see.”",
+      "He took Vishnu’s bow from Parashurama’s hands, strung it in one smooth move, and placed a blazing arrow on the string. The air crackled. The gods gathered in the sky to watch.",
+      "“You are a holy man, and you are related to my teacher Vishwamitra,” said Rama. “So I will not take your life. But this heavenly arrow cannot be wasted. Choose: shall it take away your power to travel through the worlds, or the heavens you have earned through your prayers?”",
+      {
+        "h": "Parashurama bows"
+      },
+      "Parashurama looked into Rama’s eyes, and suddenly everything changed. The anger left his face. Wonder filled his eyes.",
+      "“I know you now,” he whispered. “You are Vishnu, the Lord himself. There is no shame in losing to you. Leave me my power to travel. Take the heavens I have earned.”",
+      {
+        "quote": "I know you now. You are Vishnu, the eternal Lord.",
+        "by": "Parashurama, to Rama",
+        "ref": "Bala Kanda, sarga 76"
+      },
+      "Rama let the arrow fly, and it was done.",
+      "Parashurama walked around Rama in respect and left for the mountains. At once the sky cleared. The sun came out, the wind went still, and the birds began to sing.",
+      "Dasharatha held Rama tight, as if his son had been born to him a second time.",
+      {
+        "h": "Home at last"
+      },
+      "The procession entered Ayodhya to the sound of conch shells and cheering crowds. Soon, Bharata left with Shatrughna to visit his grandfather. Rama stayed, caring for his parents and his people with love. And in the palace, Rama and Sita lived in deep happiness, their love growing with every season.",
+      "Here Valmiki ends the first part of the Ramayana. The young prince has proved his courage, won his bride and come home in glory.",
+      "But a storm is coming that no one in Ayodhya can see. Soon, the happiest day in the kingdom will turn into its saddest."
+    ],
+    "keyPoints": [
+      "Parashurama challenged Rama to string the bow of Vishnu.",
+      "Rama strung it easily, but spared Parashurama’s life.",
+      "The first part of the Ramayana ends with joy, but a storm is coming."
+    ],
     "verse": {
       "ref": "1.1.18",
       "sanskrit": "विष्णुना सदृशो वीर्ये सोमवत्प्रियदर्शनः । कालाग्निसदृशः क्रोधे क्षमया पृथिवीसमः ॥",
       "transliteration": "viṣṇunā sadṛśo vīrye somavat priyadarśanaḥ । kālāgnisadṛśaḥ krodhe kṣamayā pṛthivīsamaḥ ॥",
       "meaning": "Narada says: Rama is like Vishnu in valour and as pleasing to see as the moon. When roused to anger he is like the fire at the end of time, yet in patience he is like the earth."
     },
+    "tomorrow": null,
     "thought": "Humility is the moment we see the truth and bow to it.",
     "reflect": "Parashurama let go of his pride the moment he saw the truth. What pride might you need to let go of?"
   }
