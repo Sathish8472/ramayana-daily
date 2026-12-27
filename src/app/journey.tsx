@@ -1,4 +1,5 @@
 import { Link } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Head } from '@/components/Head';
@@ -7,7 +8,7 @@ import { Shell } from '@/components/Shell';
 import { Button, ProgressBar } from '@/components/ui';
 import { episodes, FREE_DAYS, kandas, UNLOCK_ALL } from '@/content';
 import { addDays, computeStreak, isUnlocked, weekStart } from '@/lib/journey-logic';
-import { supabase } from '@/lib/supabase';
+import { deleteAccount, supabase } from '@/lib/supabase';
 import { useApp } from '@/state/AppState';
 import { colors, fonts } from '@/theme';
 
@@ -158,6 +159,7 @@ export default function Journey() {
               <>
                 <Text style={styles.accountText}>Signed in as {user.email}. Your journey is saved online.</Text>
                 <Button label="Sign out" kind="quiet" onPress={signOut} />
+                <DeleteAccount />
               </>
             ) : (
               <>
@@ -167,8 +169,36 @@ export default function Journey() {
             )}
           </View>
         ) : null}
+
+        <Link href="/privacy" style={styles.privacy}>
+          Privacy policy
+        </Link>
       </View>
     </Shell>
+  );
+}
+
+/** Google Play requires a way to delete the account inside the app. Asks once more before deleting. */
+function DeleteAccount() {
+  const [stage, setStage] = useState<'idle' | 'confirm' | 'busy' | 'failed'>('idle');
+
+  const remove = async () => {
+    setStage('busy');
+    // On success the reader is signed out, so this section disappears by itself.
+    if (!(await deleteAccount())) setStage('failed');
+  };
+
+  if (stage === 'idle') return <Button label="Delete my account" kind="quiet" onPress={() => setStage('confirm')} />;
+  return (
+    <View style={{ gap: 10 }}>
+      <Text accessibilityLiveRegion="polite" style={styles.accountText}>
+        {stage === 'failed'
+          ? 'Your account could not be deleted. Check your internet connection and try again.'
+          : 'This deletes your account, your email address and the progress saved online. It cannot be undone. The days you have read stay on this device.'}
+      </Text>
+      <Button label="Yes, delete my account" kind="outline" onPress={remove} busy={stage === 'busy'} />
+      <Button label="Keep my account" kind="quiet" onPress={() => setStage('idle')} disabled={stage === 'busy'} />
+    </View>
   );
 }
 
@@ -209,5 +239,14 @@ const styles = StyleSheet.create({
   cellText: { fontFamily: fonts.uiBold, fontSize: 14 },
   kandaDot: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   account: { marginTop: 28, gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 20 },
+  privacy: {
+    marginTop: 20,
+    paddingVertical: 12,
+    textAlign: 'center',
+    fontFamily: fonts.ui,
+    fontSize: 14,
+    color: colors.muted,
+    textDecorationLine: 'underline',
+  },
   accountText: { fontFamily: fonts.ui, fontSize: 14, lineHeight: 21, color: colors.body },
 });

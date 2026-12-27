@@ -12,7 +12,7 @@ One small part of Valmiki’s Ramayana, every day. One codebase makes both the A
 | --- | --- |
 | Welcome | Two or three short steps, then picks a reminder time (phone only). |
 | Today | The day’s picture, story, verse with meaning, thought for today and a Reflect question. “Aa” changes the text size. “I’ve read today’s part” marks the day. |
-| Journey | Streak (with one free rest day a week), the 21 days, and the seven Kandas. |
+| Journey | Streak (with one free rest day a week), the 21 days, and the seven Kandas. Also sign out, delete account and the privacy link. |
 | Reminder | Daily reminder time and days (phone only). |
 | Subscription | Yearly or monthly through Google Play. Opens after Day 21. |
 | Sign in | A code by email (8 digits on this project), no password. Saves progress across devices. |
@@ -45,7 +45,7 @@ The “picture idea” for each day is in `src/content/bala-kanda.json`.
 ## Switch on accounts (Supabase)
 
 1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, click **New query**, paste all of `supabase/schema.sql` and press **Run**. It sets up row level security and the API access the app needs, so it works whatever was ticked when the project was made. It is safe to run again.
+2. Open **SQL Editor**, click **New query**, paste all of `supabase/schema.sql` and press **Run**. It sets up row level security and the API access the app needs, so it works whatever was ticked when the project was made. It is safe to run again, and you must run it again whenever the file changes (for example, it now includes the function behind “Delete my account”).
 3. Add an email sender first: **Authentication > Emails > SMTP Settings** (for example a free account at Resend or Brevo). Supabase's built-in sender only reaches the project's own team, and it won't let you edit the email templates.
 4. Then, in **Authentication > Emails**, put `{{ .Token }}` in both the **Confirm sign up** and the **Magic Link** templates, so the email shows the code (for example: `Your Ramayana Daily code is {{ .Token }}`). A first-time reader gets "Confirm sign up"; a returning reader gets "Magic Link". Save each one.
 5. Open **Project Settings > API Keys**. Copy the **Project URL** and the **Publishable key** (starts with `sb_publishable_`) into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`. Never use the secret key in the app.
@@ -81,4 +81,3 @@ npm test
 - Audio of the stories (the design has a player; it will come once recordings exist).
 - Pictures (slots are ready, see above).
 - The RevenueCat → Supabase webhook that opens paid days on the website for app subscribers.
-- A real app icon and splash screen (the current ones are placeholders).

@@ -44,6 +44,16 @@ export async function pushReadLog(userId: string, log: ReadLog): Promise<void> {
   await supabase.from('reading_log').upsert(rows, { onConflict: 'user_id,day', ignoreDuplicates: true });
 }
 
+/** Deletes the signed-in reader's account and everything saved online for it. Returns false if it did not work. */
+export async function deleteAccount(): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('delete_my_account');
+  if (error) return false;
+  // The account is already gone from the server, so only forget the session on this device.
+  await supabase.auth.signOut({ scope: 'local' });
+  return true;
+}
+
 /** On the website, the subscription bought in the Android app is read from the profile. */
 export async function fetchPremiumFlag(userId: string): Promise<boolean> {
   if (!supabase) return false;
